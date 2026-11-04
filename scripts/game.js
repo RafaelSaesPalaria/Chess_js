@@ -75,14 +75,16 @@ export class Level {
         let args = [piece.team,piece.blockX,piece.blockY]
         let classes = {Pawn, Bishop, Horse, Tower, King, Queen}
         let p = new classes[pieceName](...args)
-        Level.pieces.push(p)
+        //Level.pieces.push(p)
+        Checkerboard.objects.push(p)
     }
 
     static animate() {
         //requestAnimationFrame(Level.animate)
         Canvas.erase()
         Checkerboard.update()
-
+        Checkerboard.objects.forEach(o => o.update())
+        /*
         Level.pieces.forEach(p => {
             p.update()
 
@@ -139,5 +141,6 @@ export class Level {
         Level.uis.forEach(ui => {
             ui.update()
         })
+        */
     }
 }

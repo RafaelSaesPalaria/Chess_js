@@ -3,6 +3,7 @@ import { Level } from "./game.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
+    static objects = []
     static Pos = {x:0,y:0}
     static squareSize = [8,8]
     static sizeOfSquare = 1

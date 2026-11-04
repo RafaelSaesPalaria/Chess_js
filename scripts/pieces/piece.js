@@ -8,6 +8,7 @@ export class Piece {
     static size = 10;
 
     constructor(team,blockX,blockY) {
+        this.isHovering = false
         this.team = team
         this.blockX = blockX
         this.blockY = blockY
@@ -15,9 +16,15 @@ export class Piece {
     }
     update() {
         this.draw()
+        if (this.isHovering) {
+            this.drawHover(5)
+        }
     }
-    hoverF(thickness) {
-        Canvas.strokeObject(this,thickness)
+    leftClick() {
+        this.path()
+    }
+    setHover(hover) {
+        this.isHovering = hover
     }
     path() {}
     availableMoves() {}
@@ -39,9 +46,12 @@ export class Piece {
                 }
 
                 
-                Level.paths.push(p)
+                Checkerboard.objects.push(p)
             }
         })
+    }
+    drawHover(thickness) {
+        Canvas.strokeObject(this,thickness)
     }
     draw() {}
 }

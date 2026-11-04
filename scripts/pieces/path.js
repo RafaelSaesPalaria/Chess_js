@@ -1,13 +1,49 @@
 import { Canvas } from "../canvas.js"
+import { Level } from "../game.js"
 import { Piece } from "./piece.js"
 
 export class Path {
     constructor(owner,blockX,blockY) {
+        this.isHovering = false
         this.owner = owner
         this.blockX = blockX
         this.blockY = blockY
     }
+    setHover(hover) {
+        this.isHovering = hover
+    }
+    leftClick() {
+        let p = Level.getPiece(this.owner.blockX,this.owner.blockY)
+        p.hasMoved = true
+        Level.paths = []
+
+        if (this.type && this.type == "castling") {
+            let tower = Level.getPiece(this.towerPos.blockX,this.towerPos.blockY)
+            tower.blockX = this.towerX
+            tower.blockY = this.towerY
+        }
+
+        // Knock piece
+        if (Level.hasPieceThere(this.blockX,this.blockY)) {
+            if (Level.getPiece(this.blockX,this.blockY).team != p.team) {
+                Level.removePiece(this.blockX,this.blockY)
+            }
+        }
+
+        // CHANGE TEAM
+        Level.toggleTeam()
+
+
+        p.blockX = this.blockX
+        p.blockY = this.blockY
+        Level.animate()
+    }
+    update() {
+        this.draw()
+    }
     draw() {
-        Canvas.strokeObject(this,5)
+        let thickness = 3
+        if (this.isHovering) {thickness = 5}
+        Canvas.strokeObject(this,thickness)
     }
 }
