@@ -1,0 +1,82 @@
+import { Checkboard } from "./checkboard.js"
+import { Piece } from "./pieces/piece.js"
+
+export class ImageBuffer {
+    static images = []
+    //{imgsrc:imgsrc,img:img}
+    static getImage(imgsrc) {
+        let x = this.images.find(image => image.imgsrc === imgsrc)
+        if (x) {return x.img}
+
+        let img = new Image(100,100)
+        img.src = "res/pieces/"+imgsrc+".png"
+        img.onload = () => {
+            ImageBuffer.images.push({imgsrc:imgsrc,img:img})
+            return img
+        }
+    }
+}
+
+export class Canvas {
+    static canvas = document.querySelector("#canvas")
+    static c = document.querySelector("canvas").getContext("2d")
+    static width  = this.c.width
+    static height = this.c.height
+
+    static init() {
+        Canvas.resize()
+        addEventListener("resize",Canvas.resize)
+    }
+    static resize() {
+        let x = document.body.clientWidth
+        let y = document.body.clientHeight
+        Canvas.canvas.height = y
+        Canvas.canvas.width = x
+        Canvas.width = x
+        Canvas.height= y
+        Checkboard.resize()
+    }
+    static erase() {
+        Canvas.c.fillRect(0,0,this.c.width,this.c.height)
+    }
+    static drawObject(object) {
+        let size = Piece.size
+        let x = object.blockX * size
+        let y = object.blockY * size
+        if (object.imgsrc) {
+            Canvas.drawImage(x,y,size,size,object.imgsrc)
+        } else if (object.color) {
+            Canvas.drawRect(x,y,size,size,object.color)
+        }
+    }
+    static strokeObject(object,thickness) {
+        let size = Piece.size
+        let x = object.blockX * size
+        let y = object.blockY * size
+        Canvas.strokeRect(x,y,size,size,thickness)
+    }
+    static drawRect(x,y,w,h,color) {
+        Canvas.c.fillStyle = color
+        Canvas.c.fillRect(x,y,w,h)
+    }
+    static drawImage(x,y, w ,h, imgsrc) {
+        let img = ImageBuffer.getImage(imgsrc)
+        if (img) {
+            Canvas.c.drawImage(img,x,y)
+        }
+    }
+    static write(x,y,text,color) {
+        Canvas.c.fillStyle = color
+        Canvas.c.font = "24px serif";
+        Canvas.c.fillText(text,x,y)
+    }
+    static strokeRect(x,y,w,h,thickness) {
+        Canvas.c.strokeStyle = "white"; 
+        Canvas.c.lineWidth = thickness;
+        Canvas.c.strokeRect(
+            x+(thickness/2),
+            y+(thickness/2),
+            w-(thickness),
+            h-(thickness))
+    }
+}
