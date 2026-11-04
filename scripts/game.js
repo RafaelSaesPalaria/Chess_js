@@ -1,5 +1,5 @@
 import { Canvas } from "./canvas.js"
-import { Checkboard } from "./checkboard.js"
+import { Checkerboard } from "./checkerboard.js"
 
 import { Pawn } from "./pieces/pawn.js"
 import { Horse } from "./pieces/horse.js"
@@ -10,11 +10,16 @@ import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
 
 export class Level {
-    static currentlyTeam = 0
+
+    static TEAM_WHITE = 0
+    static TEAM_BLACK = 1
+
+    static currentlyTeam = Level.TEAM_WHITE
     static pieces = []
     static paths = []
     static uis = []
     static init() {
+        Mouse.focus = Checkerboard
         fetch("../res/initialPosition.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
@@ -23,6 +28,7 @@ export class Level {
     }
 
     static restart() {
+        Level.currentlyTeam = Level.TEAM_WHITE
         Level.pieces = []
         Level.paths = []
         Level.uis = []
@@ -75,7 +81,7 @@ export class Level {
     static animate() {
         //requestAnimationFrame(Level.animate)
         Canvas.erase()
-        Checkboard.update()
+        Checkerboard.update()
 
         Level.pieces.forEach(p => {
             p.update()

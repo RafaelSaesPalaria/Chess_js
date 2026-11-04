@@ -1,7 +1,8 @@
-import { Checkboard } from "./checkboard.js"
+import { Checkerboard } from "./checkerboard.js"
 import { Level } from "./game.js"
 
 export class Mouse {
+    static focus
     static stop = false
     static eventType = "move"
     static posX = 0
@@ -24,12 +25,12 @@ export class Mouse {
     }
 
     static update(e) {
-        Mouse.posX = e.offsetX - Checkboard.Pos.x
-        Mouse.posY = e.offsetY - Checkboard.Pos.y
+        Mouse.posX = e.offsetX - Checkerboard.Pos.x
+        Mouse.posY = e.offsetY - Checkerboard.Pos.y
 
         if (!Mouse.stop) {
-            Mouse.blockX = Math.floor(Mouse.posX/Checkboard.sizeOfSquare)
-            Mouse.blockY = Math.floor(Mouse.posY/Checkboard.sizeOfSquare)
+            Mouse.blockX = Math.floor(Mouse.posX/Checkerboard.sizeOfSquare)
+            Mouse.blockY = Math.floor(Mouse.posY/Checkerboard.sizeOfSquare)
         }
     }
 

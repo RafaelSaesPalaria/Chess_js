@@ -1,5 +1,4 @@
 import { Canvas } from "./scripts/canvas.js"
-import { Checkboard } from "./scripts/checkboard.js"
 import { Level } from "./scripts/game.js"
 import { Mouse } from "./scripts/mouse.js"
 

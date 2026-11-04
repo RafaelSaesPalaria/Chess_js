@@ -1,5 +1,5 @@
 import { Canvas } from "../../scripts/canvas.js"
-import { Checkboard } from "../../scripts/checkboard.js"
+import { Checkerboard } from "../../scripts/checkerboard.js"
 import { Level } from "../../scripts/game.js"
 import { Mouse } from "../../scripts/mouse.js"
 import { Piece } from "../../scripts/pieces/piece.js"
@@ -25,7 +25,7 @@ export class Promotion_UI extends UI{
     }
     piece_option(option) {
         return () => {
-            Checkboard.removePiece(this.blockX,this.blockY)
+            Checkerboard.removePiece(this.blockX,this.blockY)
             Level.createPiece({"type":option,"team":this.team,"blockX":this.blockX,"blockY":this.blockY})
             Level.removeUI(this)
             Mouse.stop = false

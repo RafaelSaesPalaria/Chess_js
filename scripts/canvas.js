@@ -1,4 +1,4 @@
-import { Checkboard } from "./checkboard.js"
+import { Checkerboard } from "./checkerboard.js"
 import { Piece } from "./pieces/piece.js"
 
 export class ImageBuffer {
@@ -34,7 +34,7 @@ export class Canvas {
         Canvas.canvas.width = x
         Canvas.width = x
         Canvas.height= y
-        Checkboard.resize()
+        Checkerboard.resize()
     }
     static erase() {
         Canvas.c.fillRect(0,0,this.c.width,this.c.height)

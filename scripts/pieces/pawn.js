@@ -1,6 +1,6 @@
 import { Promotion_UI } from "../../res/ui/promotion_ui.js"
 import { Canvas } from "../canvas.js"
-import { Checkboard } from "../checkboard.js"
+import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
 import { Movset } from "./movset.js"
 import { Path } from "./path.js"

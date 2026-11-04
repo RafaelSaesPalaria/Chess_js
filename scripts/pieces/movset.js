@@ -1,5 +1,5 @@
 import { Gameover_UI } from "../../res/ui/gameover_ui.js"
-import { Checkboard } from "../checkboard.js"
+import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
 
 export class Movset {
@@ -11,8 +11,8 @@ export class Movset {
 
         if (dirX === 0 && dirX === dirY) return
 
-        while ((x>=0 && x< Checkboard.squareSize[0])&&
-               (y>=0 && y< Checkboard.squareSize[1])) {
+        while ((x>=0 && x< Checkerboard.squareSize[0])&&
+               (y>=0 && y< Checkerboard.squareSize[1])) {
 
             if (Level.hasPieceThere(x,y)) {
                 if(Level.getPiece(x,y).team == team) {break} 
