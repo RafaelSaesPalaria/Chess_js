@@ -51,10 +51,13 @@ export class Level {
         return (piece.constructor.name).toLowerCase()
     }
     static getPiece(blockX, blockY) {
-        return Level.pieces.find(piece =>
+        return Checkerboard.objects.find(piece =>
             piece.blockX === blockX &&
             piece.blockY === blockY
         )
+    }
+    static erasePaths() {
+        Checkerboard.objects = Checkerboard.objects.filter(o => Level.getType(o)!=="path")
     }
     static hasPieceThere(blockX, blockY) {
         return Level.pieces.some(piece => 

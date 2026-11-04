@@ -15,7 +15,7 @@ export class Path {
     leftClick() {
         let p = Level.getPiece(this.owner.blockX,this.owner.blockY)
         p.hasMoved = true
-        Level.paths = []
+        Level.erasePaths()
 
         if (this.type && this.type == "castling") {
             let tower = Level.getPiece(this.towerPos.blockX,this.towerPos.blockY)
