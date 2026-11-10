@@ -39,7 +39,8 @@ export class Mouse {
             Mouse.blockY = Math.floor(Mouse.posY/Checkerboard.sizeOfSquare)
         }*/
        if (Mouse.focus) {
-            Mouse.focus.objects.forEach(o => {
+            Mouse.focus.elements.forEach(o => {
+                if (!o.focusable) return
                 let y = o.blockY*Checkerboard.sizeOfSquare
                 let x = o.blockX*Checkerboard.sizeOfSquare
                 if (Mouse.isHovering(x,y,Piece.size,Piece.size)) {

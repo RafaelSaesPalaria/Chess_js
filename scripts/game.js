@@ -51,13 +51,13 @@ export class Level {
         return (piece.constructor.name).toLowerCase()
     }
     static getPiece(blockX, blockY) {
-        return Checkerboard.objects.find(piece =>
+        return Checkerboard.elements.find(piece =>
             piece.blockX === blockX &&
             piece.blockY === blockY
         )
     }
     static erasePaths() {
-        Checkerboard.objects = Checkerboard.objects.filter(o => Level.getType(o)!=="path")
+        Checkerboard.elements = Checkerboard.elements.filter(o => Level.getType(o)!=="path")
     }
     static hasPieceThere(blockX, blockY) {
         return Level.pieces.some(piece => 
@@ -78,15 +78,16 @@ export class Level {
         let args = [piece.team,piece.blockX,piece.blockY]
         let classes = {Pawn, Bishop, Horse, Tower, King, Queen}
         let p = new classes[pieceName](...args)
+        p.focusable = true
         //Level.pieces.push(p)
-        Checkerboard.objects.push(p)
+        Checkerboard.elements.push(p)
     }
 
     static animate() {
         //requestAnimationFrame(Level.animate)
         Canvas.erase()
         Checkerboard.update()
-        Checkerboard.objects.forEach(o => o.update())
+        Checkerboard.elements.forEach(o => o.update())
         /*
         Level.pieces.forEach(p => {
             p.update()

@@ -16,6 +16,8 @@ export class Piece {
     }
     update() {
         this.draw()
+        this.focusable = (this.team == Level.currentlyTeam)
+
         if (this.isHovering) {
             this.drawHover(5)
         }
@@ -37,6 +39,7 @@ export class Piece {
             (Level.getType(Level.getPiece(owner.blockX,owner.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
 
                 let p = new Path(owner,move.blockX,move.blockY)
+                p.focusable = true
                 if (move.type && move.type=="castling") {
                     
                     p.type = "castling"
@@ -46,7 +49,7 @@ export class Piece {
                 }
 
                 
-                Checkerboard.objects.push(p)
+                Checkerboard.elements.push(p)
             }
         })
     }
