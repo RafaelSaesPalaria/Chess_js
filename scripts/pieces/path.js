@@ -5,6 +5,7 @@ import { Piece } from "./piece.js"
 export class Path {
     constructor(owner,blockX,blockY) {
         this.isHovering = false
+        this.type = "path"
         this.owner = owner
         this.blockX = blockX
         this.blockY = blockY
@@ -25,7 +26,9 @@ export class Path {
 
         // Knock piece
         if (Level.hasPieceThere(this.blockX,this.blockY)) {
+            console.log("There's a piece in ",this.blockX,this.blockY)
             if (Level.getPiece(this.blockX,this.blockY).team != p.team) {
+                console.log("Removing",Level.getPiece(this.blockX,this.blockY))
                 Level.removePiece(this.blockX,this.blockY)
             }
         }

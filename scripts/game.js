@@ -60,9 +60,9 @@ export class Level {
         Checkerboard.elements = Checkerboard.elements.filter(o => Level.getType(o)!=="path")
     }
     static hasPieceThere(blockX, blockY) {
-        return Level.pieces.some(piece => 
+        return Checkerboard.elements.some(piece => 
             piece.blockX === blockX &&
-            piece.blockY === blockY           
+            piece.blockY === blockY && piece.type!="path"       
         )
     }
     static canOccupy(blockX, blockY,team) {
@@ -88,6 +88,7 @@ export class Level {
         Canvas.erase()
         Checkerboard.update()
         Checkerboard.elements.forEach(o => o.update())
+        Checkerboard.paths.avaliablePaths.forEach(o => o.update())
         /*
         Level.pieces.forEach(p => {
             p.update()

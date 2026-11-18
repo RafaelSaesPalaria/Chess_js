@@ -38,21 +38,7 @@ export class Mouse {
             Mouse.blockX = Math.floor(Mouse.posX/Checkerboard.sizeOfSquare)
             Mouse.blockY = Math.floor(Mouse.posY/Checkerboard.sizeOfSquare)
         }*/
-       if (Mouse.focus) {
-            Mouse.focus.elements.forEach(o => {
-                if (!o.focusable) return
-                let y = o.blockY*Checkerboard.sizeOfSquare
-                let x = o.blockX*Checkerboard.sizeOfSquare
-                if (Mouse.isHovering(x,y,Piece.size,Piece.size)) {
-                    o.setHover(true)
-                    if (Mouse.hasClicked(x,y,Piece.size,Piece.size)) {
-                        o.leftClick()
-                    }
-                } else {
-                    o.setHover(false)
-                }
-            });
-       }
+       Mouse.focus.update(e)
     }
 
     static leftClick(e) {

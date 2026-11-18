@@ -10,6 +10,7 @@ export class Piece {
     constructor(team,blockX,blockY) {
         this.isHovering = false
         this.team = team
+        this.type = "piece"
         this.blockX = blockX
         this.blockY = blockY
         this.piece_color = (team == 0 ? "white" : "black")
@@ -31,7 +32,7 @@ export class Piece {
     path() {}
     availableMoves() {}
     defaultPath() {
-        Level.paths = []
+        Checkerboard.paths = {owner:{},avaliablePaths:[]}
         let owner = {"blockX":this.blockX,"blockY":this.blockY}
         let moves = this.availableMoves()
         moves.forEach(move => {
@@ -48,8 +49,8 @@ export class Piece {
                     p.towerPos = move.towerPos
                 }
 
-                
-                Checkerboard.elements.push(p)
+                Checkerboard.paths.owner = {"blockX":this.blockX,blockY:this.blockY}
+                Checkerboard.paths.avaliablePaths.push(p)
             }
         })
     }

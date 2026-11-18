@@ -22,7 +22,7 @@ export class Pawn extends Piece {
         return moves
     }
     path() {
-        Level.paths = []
+        Checkerboard.paths = {owner:{blockX:this.blockX,blockY:this.blockY},avaliablePaths:[]}
         let owner = {"blockX":this.blockX,"blockY":this.blockY}
 
         let dir = (this.team * 2) - 1;
@@ -30,14 +30,16 @@ export class Pawn extends Piece {
         let p1 = new Path(owner,this.blockX,this.blockY+(1*-dir))
         let p2 = new Path(owner,this.blockX,this.blockY+(2*-dir))
 
+        Checkerboard.paths.avaliablePaths.push(p1)
+        Checkerboard.paths.avaliablePaths.push(p2)
         // WALK FORWARD
         if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(1*-dir)})) {
             if (!Level.hasPieceThere(this.blockX, this.blockY+(1*-dir))) {
-                Level.paths.push(p1)
+                Checkerboard.paths.avaliablePaths.push(p1)
                 if (!this.hasMoved) {
                     if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(2*-dir)})) {
                         if (!Level.hasPieceThere(this.blockX, this.blockY+(2*-dir))) {
-                            Level.paths.push(p2)
+                            Checkerboard.paths.avaliablePaths.push(p2)
                         }
                     }
                 }
@@ -48,13 +50,13 @@ export class Pawn extends Piece {
         if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX+1,blockY: this.blockY+(-dir)})) {
             if (this.checkAttackDiagonal(this.blockX+1,this.blockY+(-dir),this.team)) {
                 let pv = new Path(owner,this.blockX+1,this.blockY+(-dir))
-                Level.paths.push(pv)
+                Checkerboard.paths.avaliablePaths.push(pv)
             }
         }
         if(!Movset.isProtectingKing(this.blockX-1, this.blockY+(-dir))) {
             if (this.checkAttackDiagonal(this.blockX-1,this.blockY+(-dir),this.team)) {
                 let pv = new Path(owner,this.blockX-1,this.blockY+(-dir))
-                Level.paths.push(pv)
+                Checkerboard.paths.avaliablePaths.push(pv)
             }
         }
 
