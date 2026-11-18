@@ -48,7 +48,7 @@ export class Movset {
     static castling(king) {
         let moves = []
         if (!king.hasMoved) {
-            let towers = Level.pieces.filter(
+            let towers = Checkerboard.pieces.filter(
                 piece => Level.getType(piece)=="tower" &&
                 piece.team==king.team && !piece.hasMoved)
 
@@ -98,17 +98,17 @@ export class Movset {
         p.blockY = desiredpath.blockY
 
 
-        let king = Level.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
+        let king = Checkerboard.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
         if (!king) {
             p.blockX = owner.blockX
             p.blockY = owner.blockY
             if (p2) {
-                Level.pieces.push(p2)
+                Checkerboard.pieces.push(p2)
             }
             return false;
         }
 
-        let isKingUnderAttack = Level.pieces.some(piece => {
+        let isKingUnderAttack = Checkerboard.pieces.some(piece => {
             if (piece.team !== team) {
                 let moves = piece.availableMoves();
                 return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
@@ -118,17 +118,17 @@ export class Movset {
         p.blockX = owner.blockX
         p.blockY = owner.blockY
         if (p2) {
-            Level.pieces.push(p2)
+            Checkerboard.pieces.push(p2)
         }
         return isKingUnderAttack
     }
 
     static movesToProtectKing(team) {
-        let king = Level.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
+        let king = Checkerboard.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
         if (!king) {return}
 
         // Is king currently at check?
-        let enemies = Level.pieces.filter(piece => piece.team != team)
+        let enemies = Checkerboard.pieces.filter(piece => piece.team != team)
         let isKingInCheck = enemies.some(enemy => {
             let moves = enemy.availableMoves();
             return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
@@ -137,7 +137,7 @@ export class Movset {
         // If not at check, return
         if(!isKingInCheck) {return}
         
-        let allies = Level.pieces.filter(piece => piece.team == team)
+        let allies = Checkerboard.pieces.filter(piece => piece.team == team)
         let hasMoves= allies.some(ally => {
             let moves = ally.availableMoves()
             moves.some(move => {

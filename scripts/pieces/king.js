@@ -17,7 +17,7 @@ export class King extends Piece {
         return [...moves, ...mov]
     }
     detectCheck(x,y) {
-        return Level.pieces.some(piece => {
+        return Checkerboard.pieces.some(piece => {
             if (piece.team !== this.team) {
                 let moves = piece.availableMoves();
                 return moves.some(move => move.blockX === x && move.blockY === y);

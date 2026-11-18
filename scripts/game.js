@@ -13,11 +13,8 @@ export class Level {
 
     static TEAM_WHITE = 0
     static TEAM_BLACK = 1
-
-    static currentlyTeam = Level.TEAM_WHITE
-    static pieces = []
-    static paths = []
     static uis = []
+    static currentlyTeam = Level.TEAM_WHITE
     static init() {
         Mouse.focus = Checkerboard
         fetch("../res/initialPosition.json")
@@ -29,8 +26,7 @@ export class Level {
 
     static restart() {
         Level.currentlyTeam = Level.TEAM_WHITE
-        Level.pieces = []
-        Level.paths = []
+        Checkerboard.pieces = []
         Level.uis = []
         Level.init()
     }
@@ -51,18 +47,18 @@ export class Level {
         return (piece.constructor.name).toLowerCase()
     }
     static getPiece(blockX, blockY) {
-        return Checkerboard.elements.find(piece =>
+        return Checkerboard.pieces.find(piece =>
             piece.blockX === blockX &&
             piece.blockY === blockY
         )
     }
     static erasePaths() {
-        Checkerboard.elements = Checkerboard.elements.filter(o => Level.getType(o)!=="path")
+        Checkerboard.paths = {owner:{blockX:0,blockY:0},availablePaths:[]}
     }
     static hasPieceThere(blockX, blockY) {
-        return Checkerboard.elements.some(piece => 
+        return Checkerboard.pieces.some(piece => 
             piece.blockX === blockX &&
-            piece.blockY === blockY && piece.type!="path"       
+            piece.blockY === blockY
         )
     }
     static canOccupy(blockX, blockY,team) {
@@ -70,7 +66,7 @@ export class Level {
         return (!piece || piece.team != team)
     }
     static removePiece(blockX, blockY) {
-        Level.pieces = Level.pieces.filter(piece => !(piece.blockX===blockX && piece.blockY===blockY))
+        Checkerboard.pieces = Checkerboard.pieces.filter(piece => !(piece.blockX===blockX && piece.blockY===blockY))
     }
 
     static createPiece(piece) {
@@ -79,18 +75,18 @@ export class Level {
         let classes = {Pawn, Bishop, Horse, Tower, King, Queen}
         let p = new classes[pieceName](...args)
         p.focusable = true
-        //Level.pieces.push(p)
-        Checkerboard.elements.push(p)
+        //Checkerboard.pieces.push(p)
+        Checkerboard.pieces.push(p)
     }
 
     static animate() {
         //requestAnimationFrame(Level.animate)
         Canvas.erase()
         Checkerboard.update()
-        Checkerboard.elements.forEach(o => o.update())
+        Checkerboard.pieces.forEach(o => o.update())
         Checkerboard.paths.availablePaths.forEach(o => o.update())
         /*
-        Level.pieces.forEach(p => {
+        Checkerboard.pieces.forEach(p => {
             p.update()
 
             if (p.team == (Level.currentlyTeam)&&                           // IF HOVERING OVER TEAM PIECE

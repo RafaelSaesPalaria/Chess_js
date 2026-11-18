@@ -4,7 +4,7 @@ import { Mouse } from "./mouse.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
-    static elements = []
+    static pieces = []
     static paths = {owner:{blockX:0,blockY:0},availablePaths:[]}
     static Pos = {x:0,y:0}
     static squareSize = [8,8]
@@ -18,7 +18,7 @@ export class Checkerboard {
         Piece.size = this.sizeOfSquare
     }
     static update(e) {
-        let objs = [...this.elements,...Checkerboard.paths.availablePaths]
+        let objs = [...this.pieces,...Checkerboard.paths.availablePaths]
 
         objs.forEach(o => {
             if (!o.focusable) return

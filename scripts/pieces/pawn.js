@@ -29,8 +29,6 @@ export class Pawn extends Piece {
         let p1 = new Path(this.blockX,this.blockY+(1*-dir))
         let p2 = new Path(this.blockX,this.blockY+(2*-dir))
 
-        Checkerboard.paths.availablePaths.push(p1)
-        Checkerboard.paths.availablePaths.push(p2)
         // WALK FORWARD
         if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(1*-dir)})) {
             if (!Level.hasPieceThere(this.blockX, this.blockY+(1*-dir))) {
