@@ -88,7 +88,7 @@ export class Level {
         Canvas.erase()
         Checkerboard.update()
         Checkerboard.elements.forEach(o => o.update())
-        Checkerboard.paths.avaliablePaths.forEach(o => o.update())
+        Checkerboard.paths.availablePaths.forEach(o => o.update())
         /*
         Level.pieces.forEach(p => {
             p.update()

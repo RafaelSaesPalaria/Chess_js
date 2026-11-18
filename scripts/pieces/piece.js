@@ -32,14 +32,13 @@ export class Piece {
     path() {}
     availableMoves() {}
     defaultPath() {
-        Checkerboard.paths = {owner:{},avaliablePaths:[]}
-        let owner = {"blockX":this.blockX,"blockY":this.blockY}
+        Checkerboard.paths = {owner:{"blockX":this.blockX,"blockY":this.blockY},availablePaths:[]}
         let moves = this.availableMoves()
         moves.forEach(move => {
             if (!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},move)||
             (Level.getType(Level.getPiece(owner.blockX,owner.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
 
-                let p = new Path(owner,move.blockX,move.blockY)
+                let p = new Path(move.blockX,move.blockY)
                 p.focusable = true
                 if (move.type && move.type=="castling") {
                     
@@ -49,8 +48,7 @@ export class Piece {
                     p.towerPos = move.towerPos
                 }
 
-                Checkerboard.paths.owner = {"blockX":this.blockX,blockY:this.blockY}
-                Checkerboard.paths.avaliablePaths.push(p)
+                Checkerboard.paths.availablePaths.push(p)
             }
         })
     }

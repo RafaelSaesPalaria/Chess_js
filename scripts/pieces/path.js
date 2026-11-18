@@ -1,12 +1,13 @@
 import { Canvas } from "../canvas.js"
+import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
 import { Piece } from "./piece.js"
 
 export class Path {
-    constructor(owner,blockX,blockY) {
+    constructor(blockX,blockY) {
         this.isHovering = false
+        this.focusable = true
         this.type = "path"
-        this.owner = owner
         this.blockX = blockX
         this.blockY = blockY
     }
@@ -14,7 +15,8 @@ export class Path {
         this.isHovering = hover
     }
     leftClick() {
-        let p = Level.getPiece(this.owner.blockX,this.owner.blockY)
+        let owner = Checkerboard.paths.owner
+        let p = Level.getPiece(owner.blockX,owner.blockY)
         p.hasMoved = true
         Level.erasePaths()
 

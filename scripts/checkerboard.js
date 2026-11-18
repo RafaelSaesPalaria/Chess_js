@@ -5,7 +5,7 @@ import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
     static elements = []
-    static paths = {owner:{blockX:0,blockY:0},avaliablePaths:[]}
+    static paths = {owner:{blockX:0,blockY:0},availablePaths:[]}
     static Pos = {x:0,y:0}
     static squareSize = [8,8]
     static sizeOfSquare = 1
@@ -18,7 +18,8 @@ export class Checkerboard {
         Piece.size = this.sizeOfSquare
     }
     static update(e) {
-        let objs = [...this.elements,...Checkerboard.paths.avaliablePaths]
+        let objs = [...this.elements,...Checkerboard.paths.availablePaths]
+
         objs.forEach(o => {
             if (!o.focusable) return
             let y = o.blockY*Checkerboard.sizeOfSquare

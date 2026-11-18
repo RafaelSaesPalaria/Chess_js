@@ -22,24 +22,23 @@ export class Pawn extends Piece {
         return moves
     }
     path() {
-        Checkerboard.paths = {owner:{blockX:this.blockX,blockY:this.blockY},avaliablePaths:[]}
-        let owner = {"blockX":this.blockX,"blockY":this.blockY}
+        Checkerboard.paths = {owner:{blockX:this.blockX,blockY:this.blockY},availablePaths:[]}
 
         let dir = (this.team * 2) - 1;
 
-        let p1 = new Path(owner,this.blockX,this.blockY+(1*-dir))
-        let p2 = new Path(owner,this.blockX,this.blockY+(2*-dir))
+        let p1 = new Path(this.blockX,this.blockY+(1*-dir))
+        let p2 = new Path(this.blockX,this.blockY+(2*-dir))
 
-        Checkerboard.paths.avaliablePaths.push(p1)
-        Checkerboard.paths.avaliablePaths.push(p2)
+        Checkerboard.paths.availablePaths.push(p1)
+        Checkerboard.paths.availablePaths.push(p2)
         // WALK FORWARD
         if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(1*-dir)})) {
             if (!Level.hasPieceThere(this.blockX, this.blockY+(1*-dir))) {
-                Checkerboard.paths.avaliablePaths.push(p1)
+                Checkerboard.paths.availablePaths.push(p1)
                 if (!this.hasMoved) {
                     if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(2*-dir)})) {
                         if (!Level.hasPieceThere(this.blockX, this.blockY+(2*-dir))) {
-                            Checkerboard.paths.avaliablePaths.push(p2)
+                            Checkerboard.paths.availablePaths.push(p2)
                         }
                     }
                 }
@@ -49,14 +48,14 @@ export class Pawn extends Piece {
         // ATTACK VERTICALLY
         if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX+1,blockY: this.blockY+(-dir)})) {
             if (this.checkAttackDiagonal(this.blockX+1,this.blockY+(-dir),this.team)) {
-                let pv = new Path(owner,this.blockX+1,this.blockY+(-dir))
-                Checkerboard.paths.avaliablePaths.push(pv)
+                let pv = new Path(this.blockX+1,this.blockY+(-dir))
+                Checkerboard.paths.availablePaths.push(pv)
             }
         }
         if(!Movset.isProtectingKing(this.blockX-1, this.blockY+(-dir))) {
             if (this.checkAttackDiagonal(this.blockX-1,this.blockY+(-dir),this.team)) {
-                let pv = new Path(owner,this.blockX-1,this.blockY+(-dir))
-                Checkerboard.paths.avaliablePaths.push(pv)
+                let pv = new Path(this.blockX-1,this.blockY+(-dir))
+                Checkerboard.paths.availablePaths.push(pv)
             }
         }
 
