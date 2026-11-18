@@ -16,6 +16,7 @@ export class Checkerboard {
         Checkerboard.size = x
         this.sizeOfSquare = Math.floor(Checkerboard.size/this.squareSize[0])
         Piece.size = this.sizeOfSquare
+        Level.animate()
     }
     static update(e) {
         let objs = [...this.pieces,...Checkerboard.paths.availablePaths]

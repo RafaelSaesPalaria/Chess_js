@@ -16,7 +16,7 @@ export class Button {
         this.f()
     }
     update() {
-        if (Mouse.isClicked(this.x,this.y,this.w,this.h)) {
+        if (Mouse.hasClicked(this.x,this.y,this.w,this.h)) {
             this.on_click()
         }
         this.draw()

@@ -16,6 +16,7 @@ export class Level {
     static uis = []
     static currentlyTeam = Level.TEAM_WHITE
     static init() {
+        Level.animate()
         Mouse.focus = Checkerboard
         fetch("../res/initialPosition.json")
         .then(res => res.json().then(r => {
@@ -85,6 +86,7 @@ export class Level {
         Checkerboard.update()
         Checkerboard.pieces.forEach(o => o.update())
         Checkerboard.paths.availablePaths.forEach(o => o.update())
+        Level.uis.forEach(u => u.update())
         /*
         Checkerboard.pieces.forEach(p => {
             p.update()

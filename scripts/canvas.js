@@ -9,6 +9,10 @@ export class ImageBuffer {
         if (x) {return x.img}
 
         let img = new Image(100,100)
+        img.onerror = function() {
+            img.onerror = null
+            img.src = "res/pieces/null.png"
+        }
         img.src = "res/pieces/"+imgsrc+".png"
         img.onload = () => {
             ImageBuffer.images.push({imgsrc:imgsrc,img:img})
@@ -62,7 +66,7 @@ export class Canvas {
     static drawImage(x,y, w ,h, imgsrc) {
         let img = ImageBuffer.getImage(imgsrc)
         if (img) {
-            Canvas.c.drawImage(img,x,y)
+            Canvas.c.drawImage(img,x,y,w,h)
         }
     }
     static write(x,y,text,color) {
