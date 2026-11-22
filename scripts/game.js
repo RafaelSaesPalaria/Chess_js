@@ -14,7 +14,7 @@ export class Level {
     static TEAM_WHITE = 0
     static TEAM_BLACK = 1
     static uis = []
-    static currentlyTeam = Level.TEAM_WHITE
+    static currentlyTeam = false
     static init() {
         Level.animate()
         Mouse.focus = Checkerboard

@@ -10,7 +10,6 @@ export class Piece {
     constructor(team,blockX,blockY) {
         this.isHovering = false
         this.team = team
-        this.type = "piece"
         this.blockX = blockX
         this.blockY = blockY
         this.piece_color = (team == 0 ? "white" : "black")

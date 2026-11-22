@@ -7,7 +7,6 @@ export class Path {
     constructor(blockX,blockY) {
         this.isHovering = false
         this.focusable = true
-        this.type = "path"
         this.blockX = blockX
         this.blockY = blockY
     }
@@ -34,13 +33,13 @@ export class Path {
                 Level.removePiece(this.blockX,this.blockY)
             }
         }
-
-        // CHANGE TEAM
-        Level.toggleTeam()
-
+    
+        
 
         p.blockX = this.blockX
         p.blockY = this.blockY
+        Level.toggleTeam()
+        p.update()
         Level.animate()
     }
     update() {
