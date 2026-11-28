@@ -35,7 +35,7 @@ export class Piece {
         let moves = this.availableMoves()
         moves.forEach(move => {
             if (!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},move)||
-            (Level.getType(Level.getPiece(owner.blockX,owner.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
+            (Level.getType(Level.getPiece(this.blockX,this.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
 
                 let p = new Path(move.blockX,move.blockY)
                 p.focusable = true

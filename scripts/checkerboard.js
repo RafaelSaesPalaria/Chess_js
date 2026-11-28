@@ -35,6 +35,7 @@ export class Checkerboard {
             }
         });
         Checkerboard.draw()
+        Level.animate()
     }
     static draw() {
         for (let x = 0 ; x < Checkerboard.squareSize[0]; x++) {

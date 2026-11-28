@@ -19,6 +19,11 @@ export class Mouse {
         addEventListener("click", Mouse.leftClick)
     }
 
+    static setFocus(f) {
+        Mouse.focus = f
+        console.log("Changing Focus to "+f)
+    }
+
     static isHovering(x,y,w,h) {
         return Mouse.posX >= x && Mouse.posX <= x + w &&
             Mouse.posY >= y && Mouse.posY <= y + h;
@@ -48,13 +53,11 @@ export class Mouse {
             blockX:Mouse.blockX,
             blockY:Mouse.blockY}
         Mouse.update(e)
-        Level.animate()
     }
 
     static mouseMove(e) {
         Mouse.eventType = "move"
         Mouse.update(e)
-        Level.animate()
     }
     
 }

@@ -8,6 +8,7 @@ import { Tower } from "./pieces/tower.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
+import { Promotion_UI } from "../res/ui/promotion_ui.js"
 
 export class Level {
 
@@ -17,8 +18,8 @@ export class Level {
     static currentlyTeam = false
     static init() {
         Level.animate()
-        Mouse.focus = Checkerboard
-        fetch("../res/initialPosition.json")
+        Mouse.setFocus(Checkerboard)
+        fetch("../res/initialPosition_test.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Level.animate()
@@ -83,10 +84,9 @@ export class Level {
     static animate() {
         //requestAnimationFrame(Level.animate)
         Canvas.erase()
-        Checkerboard.update()
         Checkerboard.pieces.forEach(o => o.update())
         Checkerboard.paths.availablePaths.forEach(o => o.update())
-        Level.uis.forEach(u => u.update())
+        //Level.uis.forEach(u => u.update())
         /*
         Checkerboard.pieces.forEach(p => {
             p.update()
