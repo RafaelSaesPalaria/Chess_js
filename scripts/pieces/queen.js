@@ -1,8 +1,5 @@
 import { Canvas } from "../canvas.js"
-import { Checkerboard } from "../checkerboard.js"
-import { Level } from "../game.js"
 import { Movset } from "./movset.js"
-import { Path } from "./path.js"
 import { Piece } from "./piece.js"
 
 export class Queen extends Piece {

@@ -3,12 +3,11 @@ import { Piece } from "./pieces/piece.js"
 
 export class ImageBuffer {
     static images = []
-    //{imgsrc:imgsrc,img:img}
     static getImage(imgsrc) {
         let x = this.images.find(image => image.imgsrc === imgsrc)
         if (x) {return x.img}
 
-        let img = new Image(100,100)
+        let img = new Image()
         img.onerror = function() {
             img.onerror = null
             img.src = "res/pieces/null.png"

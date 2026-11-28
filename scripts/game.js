@@ -8,7 +8,6 @@ import { Tower } from "./pieces/tower.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
-import { Promotion_UI } from "../res/ui/promotion_ui.js"
 
 export class Level {
 
@@ -19,7 +18,7 @@ export class Level {
     static init() {
         Level.animate()
         Mouse.setFocus(Checkerboard)
-        fetch("../res/initialPosition_test.json")
+        fetch("../res/initialPosition.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Level.animate()
@@ -77,73 +76,12 @@ export class Level {
         let classes = {Pawn, Bishop, Horse, Tower, King, Queen}
         let p = new classes[pieceName](...args)
         p.focusable = true
-        //Checkerboard.pieces.push(p)
         Checkerboard.pieces.push(p)
     }
 
     static animate() {
-        //requestAnimationFrame(Level.animate)
         Canvas.erase()
         Checkerboard.pieces.forEach(o => o.update())
         Checkerboard.paths.availablePaths.forEach(o => o.update())
-        //Level.uis.forEach(u => u.update())
-        /*
-        Checkerboard.pieces.forEach(p => {
-            p.update()
-
-            if (p.team == (Level.currentlyTeam)&&                           // IF HOVERING OVER TEAM PIECE
-                (Mouse.blockX === p.blockX && Mouse.blockY === p.blockY)) {
-                    p.hoverF(2)
-
-                    let blockX = Mouse.lastClickedBlock.blockX
-                    let blockY = Mouse.lastClickedBlock.blockY
-                    if (p.blockX === blockX && p.blockY === blockY) { // IF CLICKED ON THE BLOCK
-                        p.hoverF(5)
-                        p.path()
-                    }
-                }
-
-        })
-
-        Level.paths.forEach(path => {
-            path.draw()
-            let blockX = Mouse.lastClickedBlock.blockX
-            let blockY = Mouse.lastClickedBlock.blockY
-            if (blockX === path.blockX && blockY === path.blockY) {
-                Level.pieces.forEach(p => {
-                    
-                    if (p.blockX === path.owner.blockX && p.blockY === path.owner.blockY) {
-                        p.hasMoved = true
-                        Level.paths = []
-
-                        if (path.type && path.type == "castling") {
-                            let tower = Level.getPiece(path.towerPos.blockX,path.towerPos.blockY)
-                            tower.blockX = path.towerX
-                            tower.blockY = path.towerY
-                        }
-
-                        // Knock piece
-                        if (Level.hasPieceThere(path.blockX,path.blockY)) {
-                            if (Level.getPiece(path.blockX,path.blockY).team != p.team) {
-                                Level.removePiece(path.blockX,path.blockY)
-                            }
-                        }
-
-                        // CHANGE TEAM
-                        Level.toggleTeam()
-
-
-                        p.blockX = path.blockX
-                        p.blockY = path.blockY
-                        Level.animate()
-                    }
-                })
-            }
-        })
-
-        Level.uis.forEach(ui => {
-            ui.update()
-        })
-        */
     }
 }
