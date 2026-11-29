@@ -19,7 +19,4 @@ export class Tower extends Piece {
     path() {
         this.defaultPath()
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

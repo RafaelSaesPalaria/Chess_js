@@ -54,5 +54,7 @@ export class Piece {
     drawHover(thickness) {
         Canvas.strokeObject(this,thickness)
     }
-    draw() {}
+    draw () {
+        Canvas.drawObject(this)
+    }
 }

@@ -27,7 +27,4 @@ export class King extends Piece {
         Movset.movesToProtectKing(this.team) // check for gameover
         this.defaultPath()
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

@@ -18,7 +18,4 @@ export class Bishop extends Piece {
     path() {
         this.defaultPath()
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

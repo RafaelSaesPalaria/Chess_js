@@ -3,8 +3,8 @@ import { Checkerboard } from "./checkerboard.js"
 export class Mouse {
     static focus
     static eventType = "move"
-    static posX = 0
-    static posY = 0
+    static posX = -1
+    static posY = -1
 
     static init() {
         addEventListener("mousemove", Mouse.mouseMove)
@@ -13,7 +13,7 @@ export class Mouse {
 
     static setFocus(f) {
         Mouse.focus = f
-        console.log("Changing Focus to "+f)
+        console.log("Changing Focus to "+f.name)
     }
 
     static update(e) {
@@ -23,11 +23,7 @@ export class Mouse {
     }
 
     static leftClick(e) {
-        
         Mouse.eventType = "click"
-        Mouse.lastClickedBlock = {
-            blockX:Mouse.blockX,
-            blockY:Mouse.blockY}
         Mouse.update(e)
     }
 

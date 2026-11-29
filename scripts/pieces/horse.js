@@ -29,7 +29,4 @@ export class Horse extends Piece {
         this.defaultPath()
                
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

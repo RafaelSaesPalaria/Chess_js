@@ -66,7 +66,4 @@ export class Pawn extends Piece {
     checkAttackDiagonal(x,y,team) {
         return (Level.hasPieceThere(x,y) && Level.canOccupy(x,y,team))
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

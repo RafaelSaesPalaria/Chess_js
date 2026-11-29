@@ -20,6 +20,20 @@ export class ImageBuffer {
     }
 }
 
+export class Resources {
+    static load() {
+        let pieces = ["pawn","tower","bishop","king","queen","horse"]
+        let resources = []
+        pieces.forEach(piece => 
+            {resources.push("black_"+piece)
+            resources.push("white_"+piece)
+        })
+        resources.forEach(resource => {
+            ImageBuffer.getImage(resource)
+        })
+    }
+}
+
 export class Canvas {
     static canvas = document.querySelector("#canvas")
     static c = document.querySelector("canvas").getContext("2d")

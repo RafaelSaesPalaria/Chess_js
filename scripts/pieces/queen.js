@@ -24,7 +24,4 @@ export class Queen extends Piece {
     path() {
         this.defaultPath()
     }
-    draw () {
-        Canvas.drawObject(this)
-    }
 }

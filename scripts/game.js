@@ -16,12 +16,11 @@ export class Level {
     static uis = []
     static currentlyTeam = false
     static init() {
-        Level.animate()
         Mouse.setFocus(Checkerboard)
         fetch("../res/initialPosition.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
-            Level.animate()
+            Mouse.focus.update()
         }))
     }
 
