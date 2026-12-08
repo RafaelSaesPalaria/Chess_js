@@ -9,12 +9,13 @@ export class Knight extends Piece {
         let moves = []
         let test_paths = []
 
-        for (let i = -2; i <= 2 ; i++) {
-            if (i==0) continue
-            let i2 = (Math.abs(i)%2==0) ? 1 : 2
-            test_paths.push({blockX:this.blockX+i,blockY:this.blockY+i2})
-            test_paths.push({blockX:this.blockX+i,blockY:this.blockY-i2})
-        }
+        let squares = [
+            [-2,1],[-2,-1],[1,-2],[1,2],[-1,2],[-1,-2],[2,1],[2,-1]
+        ]
+
+        squares.forEach(([x,y]) => {
+            test_paths.push({blockX:this.blockX+x,blockY:this.blockY+y})
+        })
 
         test_paths.forEach(path => {
             if (Level.canOccupy(path.blockX,path.blockY,this.team)) {

@@ -36,7 +36,7 @@ export class Movset {
         let squares = []
         for (let x = -radius; x <= radius; x++) {
             for (let y = -radius; y <= radius; y++) {
-                if (!(x==0 && y==0) && Level.canOccupy(initialX+x,initialY+y,team)) {
+                if (!(x==0 && y==0) && Levsel.canOccupy(initialX+x,initialY+y,team)) {
                     let square = {blockX:initialX+x,blockY:initialY+y}
                     squares.push(square)
                 }

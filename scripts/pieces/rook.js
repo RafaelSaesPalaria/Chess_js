@@ -7,12 +7,16 @@ export class Rook extends Piece {
         this.hasMoved = false
     }
     availableMoves() {
-        let left = Movset.line(this.blockX,this.blockY, 1,0,this.team)
-        let right= Movset.line(this.blockX,this.blockY,-1,0,this.team)
-        let down = Movset.line(this.blockX,this.blockY,0, 1,this.team)
-        let up=    Movset.line(this.blockX,this.blockY,0,-1,this.team)
-
-        return [...left, ...right, ...down, ...up]
+        let lines = [[1,0],[0,-1],[0,1],[-1,0]]
+        let availableMoves = []
+        lines.forEach(([x,y]) => {
+            availableMoves.push(...Movset.line(
+                this.blockX,
+                this.blockY,
+                x,y,
+                this.team
+            ))})
+        return availableMoves
     }
     path() {
         this.defaultPath()

@@ -6,18 +6,16 @@ export class Queen extends Piece {
         super(team,"queen",blockX,blockY)
     }
     availableMoves() {
-        let rook_left = Movset.line(this.blockX,this.blockY, 1,0,this.team)
-        let rook_right= Movset.line(this.blockX,this.blockY,-1,0,this.team)
-        let rook_down = Movset.line(this.blockX,this.blockY,0, 1,this.team)
-        let rook_up=    Movset.line(this.blockX,this.blockY,0,-1,this.team)
-
-        let bishop_left = Movset.line(this.blockX,this.blockY, 1, 1,this.team)
-        let bishop_right= Movset.line(this.blockX,this.blockY, 1,-1,this.team)
-        let bishop_down = Movset.line(this.blockX,this.blockY,-1, 1,this.team)
-        let bishop_up=    Movset.line(this.blockX,this.blockY,-1,-1,this.team)
-
-        return [...rook_down, ...rook_left, ...rook_right,
-                ...rook_up, ...bishop_down, ...bishop_left, ...bishop_right, ...bishop_up]
+        let lines = [
+            [-1,-1],[-1,0],[-1,1],
+            [ 0,-1],       [ 0,1],
+            [ 1,-1],[ 1,0],[ 1,1]
+        ]
+        let availableMoves = []
+        lines.forEach(([x,y]) => {
+            availableMoves.push(...Movset.line(this.blockX,this.blockY,x,y,this.team
+            ))})
+        return availableMoves
     }
     path() {
         this.defaultPath()
