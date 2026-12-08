@@ -17,7 +17,4 @@ export class Bishop extends Piece {
             ))})
         return availableMoves
     }
-    path() {
-        this.defaultPath()
-    }
 }

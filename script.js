@@ -19,3 +19,19 @@ Level.init()
  * Mudar o nome de tower para rook
  * 
  */
+
+/**
+ * [
+    {"type":"pawn","team":"0","blockX":0,"blockY":6},
+    {"type":"king","team":"0","blockX":4,"blockY":3},
+    {"type":"pawn","team":"1","blockX":4,"blockY":5},
+    {"type":"pawn","team":"0","blockX":5,"blockY":7},
+    {"type":"rook","team":"0","blockX":4,"blockY":7},
+    {"type":"rook","team":"0","blockX":7,"blockY":7}
+]
+
+JOGO CRASHA PQ quando eu clico no rei
+Rei se sente em cheque por causa do peão (ele não esta em cheque)
+
+O PEÃO CONSEGUE PULAR OUTRAS PEÇAS NO SEU PRIMEIRO MOVIMENTO
+ */

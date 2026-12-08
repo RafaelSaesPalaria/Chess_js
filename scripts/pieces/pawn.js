@@ -1,8 +1,6 @@
 import { Promotion_UI } from "../../res/ui/promotion_ui.js"
-import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
 import { Movset } from "./movset.js"
-import { Path } from "./path.js"
 import { Piece } from "./piece.js"
 
 export class Pawn extends Piece {
@@ -13,53 +11,18 @@ export class Pawn extends Piece {
     availableMoves() {
         let moves = []
         let dir = (this.team * 2) - 1;
-            moves.push({blockX:this.blockX+1, blockY:this.blockY+(-dir)})
-            moves.push({blockX:this.blockX-1, blockY:this.blockY+(-dir)})
-            moves.push({blockX:this.blockX, blockY:this.blockY+(-dir)})
-            moves.push({blockX:this.blockX, blockY:this.blockY+(2*-dir)})
-        return moves
-    }
-    path() {
-        Checkerboard.paths = {owner:{blockX:this.blockX,blockY:this.blockY},availablePaths:[]}
-
-        let dir = (this.team * 2) - 1;
-
-        let p1 = new Path(this.blockX,this.blockY+(1*-dir))
-        let p2 = new Path(this.blockX,this.blockY+(2*-dir))
-
-        // WALK FORWARD
-        if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(1*-dir)})) {
-            if (!Level.hasPieceThere(this.blockX, this.blockY+(1*-dir))) {
-                Checkerboard.paths.availablePaths.push(p1)
-                if (!this.hasMoved) {
-                    if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX, blockY:this.blockY+(2*-dir)})) {
-                        if (!Level.hasPieceThere(this.blockX, this.blockY+(2*-dir))) {
-                            Checkerboard.paths.availablePaths.push(p2)
-                        }
-                    }
-                }
+        let squares = [[1,-dir,true],[-1,-dir,true],[0,-dir,false]]
+        if (!this.hasMoved && !Level.hasPieceThere(this.blockX,this.blockY-dir)) {squares.push([0,2*-dir,false])}
+        squares.forEach(([x,y,hasEnemies]) => {
+            if (Movset.hasEnemyThere(this.blockX+x,this.blockY+y,this.team)==hasEnemies &&
+                Level.hasPieceThere(this.blockX+x,this.blockY+y)==hasEnemies) {
+                moves.push({blockX:this.blockX+x, blockY:this.blockY+y})
             }
-        }
-
-        // ATTACK VERTICALLY
-        if(!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},{blockX:this.blockX+1,blockY: this.blockY+(-dir)})) {
-            if (this.checkAttackDiagonal(this.blockX+1,this.blockY+(-dir),this.team)) {
-                let pv = new Path(this.blockX+1,this.blockY+(-dir))
-                Checkerboard.paths.availablePaths.push(pv)
-            }
-        }
-        if(!Movset.isProtectingKing(this.blockX-1, this.blockY+(-dir))) {
-            if (this.checkAttackDiagonal(this.blockX-1,this.blockY+(-dir),this.team)) {
-                let pv = new Path(this.blockX-1,this.blockY+(-dir))
-                Checkerboard.paths.availablePaths.push(pv)
-            }
-        }
-
-        // PROMOTION
+        })
         if (dir==-1 && this.blockY==7 || (dir==1 && this.blockY==0)) {
             Level.uis.push(new Promotion_UI(this.blockX,this.blockY,this.team))
         } 
-        
+        return moves
     }
     checkAttackDiagonal(x,y,team) {
         return (Level.hasPieceThere(x,y) && Level.canOccupy(x,y,team))

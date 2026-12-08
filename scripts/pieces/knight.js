@@ -24,8 +24,4 @@ export class Knight extends Piece {
         })
         return moves
     }
-    path() {
-        this.defaultPath()
-               
-    }
 }

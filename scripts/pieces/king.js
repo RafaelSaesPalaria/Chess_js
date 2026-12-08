@@ -21,8 +21,4 @@ export class King extends Piece {
         return false;
         });
     }
-    path() {
-        Movset.movesToProtectKing(this.team) // check for gameover
-        this.defaultPath()
-    }
 }

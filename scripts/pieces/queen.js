@@ -17,7 +17,4 @@ export class Queen extends Piece {
             ))})
         return availableMoves
     }
-    path() {
-        this.defaultPath()
-    }
 }

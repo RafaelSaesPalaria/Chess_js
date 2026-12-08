@@ -14,7 +14,7 @@ export class Promotion_UI extends UI{
         this.blockY = blockY
         this.team   = team
         this.offset = ((Piece.size*6-20)/4)
-        this.create_options("rook","bishop","queen","horse")
+        this.create_options("rook","bishop","queen","knight")
         Mouse.setFocus(this)
     }
     create_options(...options) {

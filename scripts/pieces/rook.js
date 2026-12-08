@@ -18,7 +18,4 @@ export class Rook extends Piece {
             ))})
         return availableMoves
     }
-    path() {
-        this.defaultPath()
-    }
 }

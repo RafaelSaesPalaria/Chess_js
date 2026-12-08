@@ -29,9 +29,8 @@ export class Piece {
     setHover(hover) {
         this.isHovering = hover
     }
-    path() {}
     availableMoves() {}
-    defaultPath() {
+    path() {
         Checkerboard.paths = {owner:{"blockX":this.blockX,"blockY":this.blockY},availablePaths:[]}
         let moves = this.availableMoves()
         moves.forEach(move => {

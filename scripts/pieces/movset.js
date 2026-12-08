@@ -36,7 +36,7 @@ export class Movset {
         let squares = []
         for (let x = -radius; x <= radius; x++) {
             for (let y = -radius; y <= radius; y++) {
-                if (!(x==0 && y==0) && Levsel.canOccupy(initialX+x,initialY+y,team)) {
+                if (!(x==0 && y==0) && Level.canOccupy(initialX+x,initialY+y,team)) {
                     let square = {blockX:initialX+x,blockY:initialY+y}
                     squares.push(square)
                 }
@@ -79,6 +79,13 @@ export class Movset {
 
     /**Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},all) */
 
+    static hasEnemyThere(blockX,blockY,team) {
+        if (Level.hasPieceThere(blockX,blockY)) {
+            return (Level.getPiece(blockX,blockY).team!=team) 
+        }
+        return false
+    }
+
     static isProtectingKing(owner,desiredpath) {
 
         let p = Level.getPiece(owner.blockX,owner.blockY)
@@ -120,6 +127,11 @@ export class Movset {
         if (p2) {
             Checkerboard.pieces.push(p2)
         }
+
+        //CHECK FOR GAMEOVER
+        Movset.movesToProtectKing(this.team)
+
+
         return isKingUnderAttack
     }
 
