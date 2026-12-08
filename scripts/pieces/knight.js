@@ -1,11 +1,9 @@
-import { Canvas } from "../canvas.js"
 import { Level } from "../game.js"
 import { Piece } from "./piece.js"
 
-export class Horse extends Piece {
+export class Knight extends Piece {
     constructor(team,blockX,blockY) {
-        super(team,blockX,blockY)
-        this.imgsrc = this.piece_color+"_horse"
+        super(team,"knight",blockX,blockY)
     }
     availableMoves() {
         let moves = []

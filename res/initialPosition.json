@@ -1,12 +1,12 @@
 [
-    {"type":"tower","team":"0","blockX":0,"blockY":0},
-    {"type":"horse","team":"0","blockX":1,"blockY":0},
+    {"type":"rook","team":"0","blockX":0,"blockY":0},
+    {"type":"knight","team":"0","blockX":1,"blockY":0},
     {"type":"bishop","team":"0","blockX":2,"blockY":0},
     {"type":"king","team":"0","blockX":3,"blockY":0},
     {"type":"queen","team":"0","blockX":4,"blockY":0},
     {"type":"bishop","team":"0","blockX":5,"blockY":0},
-    {"type":"horse","team":"0","blockX":6,"blockY":0},
-    {"type":"tower","team":"0","blockX":7,"blockY":0},
+    {"type":"knight","team":"0","blockX":6,"blockY":0},
+    {"type":"rook","team":"0","blockX":7,"blockY":0},
 
     {"type":"pawn","team":"0","blockX":0,"blockY":1},
     {"type":"pawn","team":"0","blockX":1,"blockY":1},
@@ -26,12 +26,12 @@
     {"type":"pawn","team":"1","blockX":6,"blockY":6},
     {"type":"pawn","team":"1","blockX":7,"blockY":6},
 
-    {"type":"tower","team":"1","blockX":0,"blockY":7},
-    {"type":"horse","team":"1","blockX":1,"blockY":7},
+    {"type":"rook","team":"1","blockX":0,"blockY":7},
+    {"type":"knight","team":"1","blockX":1,"blockY":7},
     {"type":"bishop","team":"1","blockX":2,"blockY":7},
     {"type":"king","team":"1","blockX":3,"blockY":7},
     {"type":"queen","team":"1","blockX":4,"blockY":7},
     {"type":"bishop","team":"1","blockX":5,"blockY":7},
-    {"type":"horse","team":"1","blockX":6,"blockY":7},
-    {"type":"tower","team":"1","blockX":7,"blockY":7}
+    {"type":"knight","team":"1","blockX":6,"blockY":7},
+    {"type":"rook","team":"1","blockX":7,"blockY":7}
 ]

@@ -1,19 +1,21 @@
-import { Canvas } from "../canvas.js"
 import { Movset } from "./movset.js"
 import { Piece } from "./piece.js"
 
 export class Bishop extends Piece {
     constructor(team,blockX,blockY) {
-        super(team,blockX,blockY)
-        this.imgsrc = this.piece_color+"_bishop"
+        super(team,"bishop",blockX,blockY)
     }
     availableMoves() {
-        let left = Movset.line(this.blockX,this.blockY, 1, 1,this.team)
-        let right= Movset.line(this.blockX,this.blockY, 1,-1,this.team)
-        let down = Movset.line(this.blockX,this.blockY,-1, 1,this.team)
-        let up=    Movset.line(this.blockX,this.blockY,-1,-1,this.team)
-
-        return [...left, ...right, ...down, ...up]
+        let lines = [[1,1],[1,-1],[-1,1],[-1,-1]]
+        let availableMoves = []
+        lines.forEach(([x,y]) => {
+            availableMoves.push(...Movset.line(
+                this.blockX,
+                this.blockY,
+                x,y,
+                this.team
+            ))})
+        return availableMoves
     }
     path() {
         this.defaultPath()

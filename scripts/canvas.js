@@ -22,13 +22,14 @@ export class ImageBuffer {
 
 export class Resources {
     static load() {
-        let pieces = ["pawn","tower","bishop","king","queen","horse"]
+        let pieces = ["pawn","rook","bishop","king","queen","knight"]
         let resources = []
         pieces.forEach(piece => 
             {resources.push("black_"+piece)
             resources.push("white_"+piece)
         })
         resources.forEach(resource => {
+            console.log(resource)
             ImageBuffer.getImage(resource)
         })
     }

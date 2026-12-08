@@ -14,7 +14,7 @@ export class Promotion_UI extends UI{
         this.blockY = blockY
         this.team   = team
         this.offset = ((Piece.size*6-20)/4)
-        this.create_options("tower","bishop","queen","horse")
+        this.create_options("rook","bishop","queen","horse")
         Mouse.setFocus(this)
     }
     create_options(...options) {
@@ -38,10 +38,6 @@ export class Promotion_UI extends UI{
             Level.removeUI(this)
             Mouse.setFocus(Checkerboard)
         }
-    }
-    update() {
-        this.draw()
-        this.buttons.forEach(b => b.update())
     }
     draw() {
         Canvas.drawRect(Piece.size,Piece.size,Piece.size*6,Piece.size*3,"lightgray")

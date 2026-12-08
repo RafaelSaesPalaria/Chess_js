@@ -7,12 +7,13 @@ import { Path } from "./path.js";
 export class Piece {
     static size = 10;
 
-    constructor(team,blockX,blockY) {
+    constructor(team,pieceName,blockX,blockY) {
         this.isHovering = false
         this.team = team
         this.blockX = blockX
         this.blockY = blockY
         this.piece_color = (team == 0 ? "white" : "black")
+        this.imgsrc = this.piece_color+"_"+pieceName
     }
     update() {
         this.draw()
@@ -42,9 +43,9 @@ export class Piece {
                 if (move.type && move.type=="castling") {
                     
                     p.type = "castling"
-                    p.towerX = move.towerX
-                    p.towerY = move.towerY
-                    p.towerPos = move.towerPos
+                    p.rookX = move.rookX
+                    p.rookY = move.rookY
+                    p.rookPos = move.rookPos
                 }
 
                 Checkerboard.paths.availablePaths.push(p)

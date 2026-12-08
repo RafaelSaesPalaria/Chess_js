@@ -2,9 +2,9 @@ import { Canvas } from "./canvas.js"
 import { Checkerboard } from "./checkerboard.js"
 
 import { Pawn } from "./pieces/pawn.js"
-import { Horse } from "./pieces/horse.js"
+import { Knight } from "./pieces/knight.js"
 import { Bishop } from "./pieces/bishop.js"
-import { Tower } from "./pieces/tower.js"
+import { Rook } from "./pieces/rook.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
@@ -17,7 +17,7 @@ export class Level {
     static currentlyTeam = false
     static init() {
         Mouse.setFocus(Checkerboard)
-        fetch("../res/initialPosition.json")
+        fetch("../res/initialPosition_test.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
@@ -72,7 +72,7 @@ export class Level {
     static createPiece(piece) {
         let pieceName = piece.type.charAt(0).toUpperCase() + piece.type.slice(1).toLowerCase();
         let args = [piece.team,piece.blockX,piece.blockY]
-        let classes = {Pawn, Bishop, Horse, Tower, King, Queen}
+        let classes = {Pawn, Bishop, Knight, Rook, King, Queen}
         let p = new classes[pieceName](...args)
         p.focusable = true
         Checkerboard.pieces.push(p)

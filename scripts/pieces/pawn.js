@@ -1,5 +1,4 @@
 import { Promotion_UI } from "../../res/ui/promotion_ui.js"
-import { Canvas } from "../canvas.js"
 import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
 import { Movset } from "./movset.js"
@@ -8,9 +7,8 @@ import { Piece } from "./piece.js"
 
 export class Pawn extends Piece {
     constructor(team,blockX,blockY) {
-        super(team,blockX,blockY)
+        super(team,"pawn",blockX,blockY)
         this.hasMoved = false
-        this.imgsrc = this.piece_color+"_pawn"
     }
     availableMoves() {
         let moves = []

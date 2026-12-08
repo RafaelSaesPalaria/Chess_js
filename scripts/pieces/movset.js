@@ -48,11 +48,11 @@ export class Movset {
     static castling(king) {
         let moves = []
         if (!king.hasMoved) {
-            let towers = Checkerboard.pieces.filter(
-                piece => Level.getType(piece)=="tower" &&
+            let rooks = Checkerboard.pieces.filter(
+                piece => Level.getType(piece)=="rook" &&
                 piece.team==king.team && !piece.hasMoved)
 
-            towers.forEach(t => {
+            rooks.forEach(t => {
                 let xDist = t.blockX - king.blockX
                 let xDir = xDist > 0 ? 1 : -1
                 let pathClear = true
@@ -68,8 +68,8 @@ export class Movset {
                 if (pathClear) {
                     moves.push({blockX:t.blockX,blockY:t.blockY
                     ,type:"castling"
-                    ,towerPos:{blockX:t.blockX,blockY:t.blockY}
-                    ,towerX:king.blockX+xDir,towerY:t.blockY})
+                    ,rookPos:{blockX:t.blockX,blockY:t.blockY}
+                    ,rookX:king.blockX+xDir,rookY:t.blockY})
                 }
                 
             })

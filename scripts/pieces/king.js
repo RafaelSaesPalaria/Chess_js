@@ -1,13 +1,11 @@
-import { Canvas } from "../canvas.js"
 import { Checkerboard } from "../checkerboard.js"
 import { Movset } from "./movset.js"
 import { Piece } from "./piece.js"
 
 export class King extends Piece {
     constructor(team,blockX,blockY) {
-        super(team,blockX,blockY)
+        super(team,"king",blockX,blockY)
         this.hasMoved = false
-        this.imgsrc = this.piece_color+"_king"
     }
     availableMoves() {
         let moves = Movset.around(this.blockX,this.blockY,1,this.team)

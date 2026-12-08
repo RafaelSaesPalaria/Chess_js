@@ -19,9 +19,9 @@ export class Path {
         Level.erasePaths()
 
         if (this.type && this.type == "castling") {
-            let tower = Level.getPiece(this.towerPos.blockX,this.towerPos.blockY)
-            tower.blockX = this.towerX
-            tower.blockY = this.towerY
+            let rook = Level.getPiece(this.rookPos.blockX,this.rookPos.blockY)
+            rook.blockX = this.rookX
+            rook.blockY = this.rookY
         }
 
         // Knock piece

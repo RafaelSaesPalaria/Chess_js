@@ -3,10 +3,10 @@ export class UI {
         this.buttons = []
     }
     update() {
+        this.draw()
         this.buttons.forEach(b => {
             b.update()
         })
-        this.draw()
     }
     draw() {
     }

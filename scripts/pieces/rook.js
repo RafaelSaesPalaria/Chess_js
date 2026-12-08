@@ -1,11 +1,9 @@
-import { Canvas } from "../canvas.js"
 import { Movset } from "./movset.js"
 import { Piece } from "./piece.js"
 
-export class Tower extends Piece {
+export class Rook extends Piece {
     constructor(team,blockX,blockY) {
-        super(team,blockX,blockY)
-        this.imgsrc = this.piece_color+"_tower"
+        super(team,"rook",blockX,blockY)
         this.hasMoved = false
     }
     availableMoves() {
