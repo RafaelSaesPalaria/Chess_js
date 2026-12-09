@@ -1,4 +1,3 @@
-import { Movset } from "./movset.js"
 import { Piece } from "./piece.js"
 
 export class Queen extends Piece {

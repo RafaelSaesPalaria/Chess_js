@@ -93,11 +93,9 @@ export class Movset {
         if (!p) return false
         let team = p.team
 
-        if (Level.hasPieceThere(desiredpath.blockX,desiredpath.blockY)) {
-            if (Level.getPiece(desiredpath.blockX,desiredpath.blockY).team!=team) {
-                p2 = Level.getPiece(desiredpath.blockX, desiredpath.blockY)
+        if (Movset.hasEnemyThere(desiredpath.blockX,desiredpath.blockY)) {
+            p2 = Level.getPiece(desiredpath.blockX, desiredpath.blockY)
                 Level.removePiece(desiredpath.blockX,desiredpath.blockY)
-            }
         }
 
         //Checkboard.removePiece(x,y)

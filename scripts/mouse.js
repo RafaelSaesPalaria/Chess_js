@@ -24,12 +24,12 @@ export class Mouse {
 
     static leftClick(e) {
         Mouse.eventType = "click"
-        Mouse.update(e)
+        Mouse.update(e) // COMMAND IS REPEATED FROM CLICK AND MOVE
     }
 
     static mouseMove(e) {
         Mouse.eventType = "move"
-        Mouse.update(e)
+        Mouse.update(e) // COMMAND IS REPEATED FROM CLICK AND MOVE
     }
 
     static isHovering(x,y,w,h) {

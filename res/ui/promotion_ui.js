@@ -18,7 +18,7 @@ export class Promotion_UI extends UI{
         Mouse.setFocus(this)
     }
     create_options(...options) {
-        let teamName = (this.team===0) ? "white" : "black"
+        let teamName = (this.team==0) ? "white" : "black"
         for(let i = 0; i < options.length ; i++) {
             let b = new Button(
                 20+Piece.size+(this.offset*i)

@@ -12,8 +12,10 @@ export class Piece {
         this.team = team
         this.blockX = blockX
         this.blockY = blockY
-        this.piece_color = (team == 0 ? "white" : "black")
-        this.imgsrc = this.piece_color+"_"+pieceName
+        this.imgsrc = this.getColor()+"_"+pieceName
+    }
+    getColor() {
+        return (this.team == Level.TEAM_WHITE ? "white" : "black")
     }
     update() {
         this.draw()
@@ -56,7 +58,6 @@ export class Piece {
                 })
                 break;
             case "move":
-                console.log(moves)
                 availableMoves.push(...moves.moves)
                 break;
         }

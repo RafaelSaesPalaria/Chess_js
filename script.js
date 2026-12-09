@@ -34,4 +34,8 @@ JOGO CRASHA PQ quando eu clico no rei
 Rei se sente em cheque por causa do peão (ele não esta em cheque)
 
 O PEÃO CONSEGUE PULAR OUTRAS PEÇAS NO SEU PRIMEIRO MOVIMENTO
+
+O Mouse atualiza o jogo 2x
+
+A tela só deveria atualizar quando algo começa ou para de ser hovered (ou quando muda o tamanho da tela)
  */

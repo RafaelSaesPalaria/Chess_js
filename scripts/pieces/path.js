@@ -1,6 +1,8 @@
+import { Promotion_UI } from "../../res/ui/promotion_ui.js"
 import { Canvas } from "../canvas.js"
 import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
+import { Movset } from "./movset.js"
 
 export class Path {
     constructor(blockX,blockY) {
@@ -25,11 +27,15 @@ export class Path {
         }
 
         // Knock piece
-        if (Level.hasPieceThere(this.blockX,this.blockY)) {
-            console.log("There's a piece in ",this.blockX,this.blockY)
-            if (Level.getPiece(this.blockX,this.blockY).team != p.team) {
-                console.log("Removing",Level.getPiece(this.blockX,this.blockY))
-                Level.removePiece(this.blockX,this.blockY)
+        if (Movset.hasEnemyThere(this.blockX,this.blockY).team != p.team) {
+            Level.removePiece(this.blockX,this.blockY)
+        }
+
+        // If pawn Promote
+        let piece = Level.getPiece(p.blockX,p.blockY)
+        if (Level.getType(piece)=="pawn") {
+            if (piece.team==0 && this.blockY==7 || (piece.team==1 && this.blockY==0)) {
+                Level.uis.push(new Promotion_UI(this.blockX,this.blockY,piece.team))
             }
         }
     
