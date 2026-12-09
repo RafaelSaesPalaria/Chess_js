@@ -16,7 +16,11 @@ export class King extends Piece {
         return Checkerboard.pieces.some(piece => {
             if (piece.team !== this.team) {
                 let moves = piece.availableMoves();
-                return moves.some(move => move.blockX === x && move.blockY === y);
+                let m = []
+                if (moves.type == "square") {m = moves.squares}
+                if (moves.type == "line") { m = moves.lines}
+                if (moves.type == "move") {m = moves.moves}
+                return m.some(move => move.blockX === x && move.blockY === y);
             }
         return false;
         });

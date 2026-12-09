@@ -35,7 +35,7 @@ export class Promotion_UI extends UI{
         return () => {
             Level.removePiece(this.blockX,this.blockY)
             Level.createPiece({"type":option,"team":this.team,"blockX":this.blockX,"blockY":this.blockY})
-            Level.removeUI(this)
+            UI.remove(this)
             Mouse.setFocus(Checkerboard)
         }
     }

@@ -1,4 +1,5 @@
 import { Promotion_UI } from "../../res/ui/promotion_ui.js"
+import { UI } from "../../res/ui/ui.js"
 import { Canvas } from "../canvas.js"
 import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
@@ -35,7 +36,7 @@ export class Path {
         let piece = Level.getPiece(p.blockX,p.blockY)
         if (Level.getType(piece)=="pawn") {
             if (piece.team==0 && this.blockY==7 || (piece.team==1 && this.blockY==0)) {
-                Level.uis.push(new Promotion_UI(this.blockX,this.blockY,piece.team))
+                UI.add(new Promotion_UI(this.blockX,this.blockY,piece.team))
             }
         }
     

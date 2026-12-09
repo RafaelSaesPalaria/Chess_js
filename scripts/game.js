@@ -8,12 +8,12 @@ import { Rook } from "./pieces/rook.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
+import { UI } from "../res/ui/ui.js"
 
 export class Level {
 
     static TEAM_WHITE = 0
     static TEAM_BLACK = 1
-    static uis = []
     static currentlyTeam = false
     static init() {
         Mouse.setFocus(Checkerboard)
@@ -27,7 +27,7 @@ export class Level {
     static restart() {
         Level.currentlyTeam = Level.TEAM_WHITE
         Checkerboard.pieces = []
-        Level.uis = []
+        UI.removeAll()
         Level.init()
     }
     static initialPosition(pos) {
@@ -38,9 +38,6 @@ export class Level {
 
     static toggleTeam() {
         Level.currentlyTeam = !Level.currentlyTeam
-    }
-    static removeUI(uii) {
-        this.uis = this.uis.filter(ui => ui!= uii)
     }
 
     static getType(piece) {
