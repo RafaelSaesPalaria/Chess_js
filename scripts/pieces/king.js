@@ -10,7 +10,7 @@ export class King extends Piece {
     availableMoves() {
         let moves = Movset.around(this.blockX,this.blockY,1,this.team)
         let mov   = Movset.castling(this)
-        return [...moves, ...mov]
+        return {type:"move",moves:[...moves, ...mov]}
     }
     detectCheck(x,y) {
         return Checkerboard.pieces.some(piece => {

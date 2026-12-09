@@ -30,10 +30,43 @@ export class Piece {
         this.isHovering = hover
     }
     availableMoves() {}
+    getMoves() {
+        let moves = this.availableMoves()
+        let availableMoves = []
+        switch (moves.type) {
+            case "line":
+                moves.lines.forEach(([x,y]) => {
+                    availableMoves.push(...Movset.line(
+                    this.blockX,
+                    this.blockY,
+                    x,y,
+                    this.team
+                    ))
+                })
+                break;
+            case "square":
+                let test_paths = []
+                moves.squares.forEach(([x,y]) => {
+                    test_paths.push({blockX:this.blockX+x,blockY:this.blockY+y})
+                })
+                test_paths.forEach(path => {
+                    if (Level.canOccupy(path.blockX,path.blockY,this.team)) {
+                        availableMoves.push(path)
+                    }
+                })
+                break;
+            case "move":
+                console.log(moves)
+                availableMoves.push(...moves.moves)
+                break;
+        }
+        return availableMoves
+    }
     path() {
         Checkerboard.paths = {owner:{"blockX":this.blockX,"blockY":this.blockY},availablePaths:[]}
-        let moves = this.availableMoves()
-        moves.forEach(move => {
+        let availableMoves = this.getMoves()
+
+        availableMoves.forEach(move => {
             if (!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},move)||
             (Level.getType(Level.getPiece(this.blockX,this.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
 

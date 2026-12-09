@@ -6,15 +6,10 @@ export class Queen extends Piece {
         super(team,"queen",blockX,blockY)
     }
     availableMoves() {
-        let lines = [
+        return {type:"line",lines:[
             [-1,-1],[-1,0],[-1,1],
             [ 0,-1],       [ 0,1],
             [ 1,-1],[ 1,0],[ 1,1]
-        ]
-        let availableMoves = []
-        lines.forEach(([x,y]) => {
-            availableMoves.push(...Movset.line(this.blockX,this.blockY,x,y,this.team
-            ))})
-        return availableMoves
+        ]}
     }
 }

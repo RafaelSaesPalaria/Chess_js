@@ -6,15 +6,6 @@ export class Bishop extends Piece {
         super(team,"bishop",blockX,blockY)
     }
     availableMoves() {
-        let lines = [[1,1],[1,-1],[-1,1],[-1,-1]]
-        let availableMoves = []
-        lines.forEach(([x,y]) => {
-            availableMoves.push(...Movset.line(
-                this.blockX,
-                this.blockY,
-                x,y,
-                this.team
-            ))})
-        return availableMoves
+        return {type:"line",lines:[[1,1],[1,-1],[-1,1],[-1,-1]]}
     }
 }

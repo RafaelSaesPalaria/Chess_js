@@ -117,7 +117,7 @@ export class Movset {
 
         let isKingUnderAttack = Checkerboard.pieces.some(piece => {
             if (piece.team !== team) {
-                let moves = piece.availableMoves();
+                let moves = piece.getMoves();
                 return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
             }
         

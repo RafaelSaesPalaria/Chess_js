@@ -22,7 +22,7 @@ export class Pawn extends Piece {
         if (dir==-1 && this.blockY==7 || (dir==1 && this.blockY==0)) {
             Level.uis.push(new Promotion_UI(this.blockX,this.blockY,this.team))
         } 
-        return moves
+        return {type:"move",moves:moves}
     }
     checkAttackDiagonal(x,y,team) {
         return (Level.hasPieceThere(x,y) && Level.canOccupy(x,y,team))
