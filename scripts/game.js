@@ -19,17 +19,16 @@ export class Level {
     static currentlyTeam = false
     static init() {
         Mouse.setFocus(Checkerboard)
-        fetch("../res/initialPosition.json")
+        fetch("../res/initialPosition_test.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
-            Piece.remove(0,0)
         }))
     }
 
     static restart() {
         Level.currentlyTeam = Level.TEAM_WHITE
-        Checkerboard.pieces = []
+        Piece.removeAll()
         UI.removeAll()
         Level.init()
     }

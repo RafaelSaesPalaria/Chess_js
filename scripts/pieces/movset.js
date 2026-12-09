@@ -1,7 +1,6 @@
 import { Gameover_UI } from "../../res/ui/gameover_ui.js"
 import { UI } from "../../res/ui/ui.js"
 import { Checkerboard } from "../checkerboard.js"
-import { Level } from "../game.js"
 import { Piece } from "./piece.js"
 
 export class Movset {
@@ -118,7 +117,7 @@ export class Movset {
         p.blockX = owner.blockX
         p.blockY = owner.blockY
         if (p2) {
-            Piece.add(p2)
+             Piece.add(p2)
         }
 
         //CHECK FOR GAMEOVER

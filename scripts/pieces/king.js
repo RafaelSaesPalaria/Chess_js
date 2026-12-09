@@ -13,7 +13,7 @@ export class King extends Piece {
         return {type:"move",moves:[...moves, ...mov]}
     }
     detectCheck(x,y) {
-        return Checkerboard.pieces.some(piece => {
+        return Piece.list.some(piece => {
             if (piece.team !== this.team) {
                 let moves = piece.availableMoves();
                 let m = []
