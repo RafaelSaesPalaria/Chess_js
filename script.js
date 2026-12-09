@@ -38,4 +38,12 @@ O PEÃO CONSEGUE PULAR OUTRAS PEÇAS NO SEU PRIMEIRO MOVIMENTO
 O Mouse atualiza o jogo 2x
 
 A tela só deveria atualizar quando algo começa ou para de ser hovered (ou quando muda o tamanho da tela)
+
+
+=-==================
+O rei consegue se colocar em cheque se for contra o peão (inválida)
+
+Testar o time inimigo não tem mais nenhum movimento é empate
+Testar chequemate
+
  */

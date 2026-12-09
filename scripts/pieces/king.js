@@ -8,19 +8,16 @@ export class King extends Piece {
         this.hasMoved = false
     }
     availableMoves() {
-        let moves = Movset.around(this.blockX,this.blockY,1,this.team)
-        let mov   = Movset.castling(this)
-        return {type:"move",moves:[...moves, ...mov]}
+        let around = Movset.around(this.blockX,this.blockY,1,this.team)
+        let castling   = Movset.castling(this)
+        let moves = [...around, ...castling]
+        return {type:"move",moves:[...moves]}
     }
     detectCheck(x,y) {
         return Piece.list.some(piece => {
             if (piece.team !== this.team) {
                 let moves = piece.availableMoves();
-                let m = []
-                if (moves.type == "square") {m = moves.squares}
-                if (moves.type == "line") { m = moves.lines}
-                if (moves.type == "move") {m = moves.moves}
-                return m.some(move => move.blockX === x && move.blockY === y);
+                return this.getMoves(moves).some(move => move.blockX === x && move.blockY === y);
             }
         return false;
         });

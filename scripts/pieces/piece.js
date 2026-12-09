@@ -60,7 +60,7 @@ export class Piece {
     }
     update() {
         this.draw()
-        this.focusable = (this.team == Level.currentlyTeam)
+        this.focusable = (this.team == Level.currentlyTeam) || true
 
         if (this.isHovering) {
             this.drawHover(5)
@@ -73,13 +73,14 @@ export class Piece {
         this.isHovering = hover
     }
     availableMoves() {}
-    getMoves() {
-        let moves = this.availableMoves()
-        let availableMoves = []
+    getMoves(availableMoves) {
+        let movesF = []
+        let moves = availableMoves
+        console.log(availableMoves)
         switch (moves.type) {
             case "line":
                 moves.lines.forEach(([x,y]) => {
-                    availableMoves.push(...Movset.line(
+                    movesF.push(...Movset.line(
                     this.blockX,
                     this.blockY,
                     x,y,
@@ -94,20 +95,20 @@ export class Piece {
                 })
                 test_paths.forEach(path => {
                     if (Piece.canOccupy(path.blockX,path.blockY,this.team)) {
-                        availableMoves.push(path)
+                        movesF.push(path)
                     }
                 })
                 break;
             case "move":
-                availableMoves.push(...moves.moves)
+                movesF.push(...moves.moves)
                 break;
         }
-        return availableMoves
+        return movesF
     }
     path() {
         Path.erase()
         Path.setOwner(this.blockX,this.blockY)
-        let availableMoves = this.getMoves()
+        let availableMoves = this.getMoves(this.availableMoves())
 
         availableMoves.forEach(move => {
             if (!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},move)||

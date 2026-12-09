@@ -109,7 +109,7 @@ export class Movset {
 
         let isKingUnderAttack = Piece.list.some(piece => {
             if (piece.team !== team) {
-                let moves = piece.getMoves();
+                let moves = piece.getMoves(piece.availableMoves());
                 return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
             }
         
