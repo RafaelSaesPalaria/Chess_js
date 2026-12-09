@@ -1,9 +1,8 @@
 import { Promotion_UI } from "../../res/ui/promotion_ui.js"
 import { UI } from "../../res/ui/ui.js"
 import { Canvas } from "../canvas.js"
-import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
-import { Movset } from "./movset.js"
+import { Piece } from "./piece.js"
 
 export class Path {
     static owner = {blockX:-1,blockY:-1}
@@ -32,24 +31,24 @@ export class Path {
         this.isHovering = hover
     }
     leftClick() {
-        let p = Level.getPiece(Path.owner.blockX,Path.owner.blockY)
+        let p = Piece.get(Path.owner.blockX,Path.owner.blockY)
         p.hasMoved = true
         Path.erase()
 
         if (this.type && this.type == "castling") {
-            let rook = Level.getPiece(this.rookPos.blockX,this.rookPos.blockY)
+            let rook = Piece.get(this.rookPos.blockX,this.rookPos.blockY)
             rook.blockX = this.rookX
             rook.blockY = this.rookY
         }
 
         // Knock piece
-        if (Movset.hasEnemyThere(this.blockX,this.blockY).team != p.team) {
-            Level.removePiece(this.blockX,this.blockY)
+        if (Piece.hasEnemyThere(this.blockX,this.blockY).team != p.team) {
+            Piece.remove(this.blockX,this.blockY)
         }
 
         // If pawn Promote
-        let piece = Level.getPiece(p.blockX,p.blockY)
-        if (Level.getType(piece)=="pawn") {
+        let piece = Piece.get(p.blockX,p.blockY)
+        if (Piece.get(piece)=="pawn") {
             if (piece.team==0 && this.blockY==7 || (piece.team==1 && this.blockY==0)) {
                 UI.add(new Promotion_UI(this.blockX,this.blockY,piece.team))
             }

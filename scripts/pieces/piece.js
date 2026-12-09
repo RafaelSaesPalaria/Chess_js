@@ -1,10 +1,51 @@
 import { Canvas } from "../canvas.js";
-import { Checkerboard } from "../checkerboard.js";
 import { Level } from "../game.js";
 import { Movset } from "./movset.js";
 import { Path } from "./path.js";
 
 export class Piece {
+    static list = []
+    static add(piece) {
+        Piece.list.push(piece)
+    }
+    static remove(blockX, blockY) {
+        Piece.list = Piece.list.filter(p => !(p.blockX==blockX&&p.blockY==blockY))
+    }
+    static removeAll() {
+        Piece.list = []
+    }
+    static updateAll() {
+        Piece.list.forEach(piece => piece.update())
+    }
+
+    static getType(piece) {
+        return (piece.constructor.name).toLowerCase()
+    }
+    static get(blockX, blockY) {
+        return Piece.list.find(piece =>
+            piece.blockX === blockX &&
+            piece.blockY === blockY
+        )
+    }
+    static hasPieceThere(blockX, blockY) {
+        return Piece.list.some(piece => 
+            piece.blockX === blockX &&
+            piece.blockY === blockY
+        )
+    }
+
+     static hasEnemyThere(blockX,blockY,team) {
+        if (Piece.hasPieceThere(blockX,blockY)) {
+            return (Piece.get(blockX,blockY).team!=team) 
+        }
+        return false
+    }
+
+    static canOccupy(blockX, blockY,team) {
+        let piece = (Piece.get(blockX,blockY))
+        return (!piece || piece.team != team)
+    }
+
     static size = 10;
 
     constructor(team,pieceName,blockX,blockY) {
@@ -52,7 +93,7 @@ export class Piece {
                     test_paths.push({blockX:this.blockX+x,blockY:this.blockY+y})
                 })
                 test_paths.forEach(path => {
-                    if (Level.canOccupy(path.blockX,path.blockY,this.team)) {
+                    if (Piece.canOccupy(path.blockX,path.blockY,this.team)) {
                         availableMoves.push(path)
                     }
                 })
@@ -70,7 +111,7 @@ export class Piece {
 
         availableMoves.forEach(move => {
             if (!Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},move)||
-            (Level.getType(Level.getPiece(this.blockX,this.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
+            (Piece.getType(Piece.get(this.blockX,this.blockY))=="king"&&!this.detectCheck(move.blockX,move.blockY))) {
 
                 let p = new Path(move.blockX,move.blockY)
                 p.focusable = true

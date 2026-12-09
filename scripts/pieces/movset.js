@@ -1,6 +1,8 @@
 import { Gameover_UI } from "../../res/ui/gameover_ui.js"
+import { UI } from "../../res/ui/ui.js"
 import { Checkerboard } from "../checkerboard.js"
 import { Level } from "../game.js"
+import { Piece } from "./piece.js"
 
 export class Movset {
     static line(initialX, initialY, dirX, dirY, team) {
@@ -14,9 +16,9 @@ export class Movset {
         while ((x>=0 && x< Checkerboard.squareSize[0])&&
                (y>=0 && y< Checkerboard.squareSize[1])) {
 
-            if (Level.hasPieceThere(x,y)) {
-                if(Level.getPiece(x,y).team == team) {break} 
-                else if (Level.getPiece(x,y).team != team) {
+            if (Piece.hasPieceThere(x,y)) {
+                if(Piece.get(x,y).team == team) {break} 
+                else if (Piece.get(x,y).team != team) {
                     squares.push({blockX:x,blockY:y})
                     break
                 }
@@ -36,7 +38,7 @@ export class Movset {
         let squares = []
         for (let x = -radius; x <= radius; x++) {
             for (let y = -radius; y <= radius; y++) {
-                if (!(x==0 && y==0) && Level.canOccupy(initialX+x,initialY+y,team)) {
+                if (!(x==0 && y==0) && Piece.canOccupy(initialX+x,initialY+y,team)) {
                     let square = {blockX:initialX+x,blockY:initialY+y}
                     squares.push(square)
                 }
@@ -48,8 +50,8 @@ export class Movset {
     static castling(king) {
         let moves = []
         if (!king.hasMoved) {
-            let rooks = Checkerboard.pieces.filter(
-                piece => Level.getType(piece)=="rook" &&
+            let rooks = Piece.list.filter(
+                piece => Piece.get(piece)=="rook" &&
                 piece.team==king.team && !piece.hasMoved)
 
             rooks.forEach(t => {
@@ -58,7 +60,7 @@ export class Movset {
                 let pathClear = true
                 
                 for (let i = king.blockX+xDir; i!== t.blockX; i+=xDir) {
-                    if (Level.hasPieceThere(i,king.blockY)) {
+                    if (Piece.hasPieceThere(i,king.blockY)) {
                         pathClear = false;
                         break;
                     }
@@ -79,23 +81,16 @@ export class Movset {
 
     /**Movset.isProtectingKing({blockX:this.blockX,blockY:this.blockY},all) */
 
-    static hasEnemyThere(blockX,blockY,team) {
-        if (Level.hasPieceThere(blockX,blockY)) {
-            return (Level.getPiece(blockX,blockY).team!=team) 
-        }
-        return false
-    }
-
     static isProtectingKing(owner,desiredpath) {
 
-        let p = Level.getPiece(owner.blockX,owner.blockY)
+        let p = Piece.get(owner.blockX,owner.blockY)
         let p2
         if (!p) return false
         let team = p.team
 
-        if (Movset.hasEnemyThere(desiredpath.blockX,desiredpath.blockY)) {
-            p2 = Level.getPiece(desiredpath.blockX, desiredpath.blockY)
-                Level.removePiece(desiredpath.blockX,desiredpath.blockY)
+        if (Piece.hasEnemyThere(desiredpath.blockX,desiredpath.blockY)) {
+            p2 = Piece.get(desiredpath.blockX, desiredpath.blockY)
+                Piece.remove(desiredpath.blockX,desiredpath.blockY)
         }
 
         //Checkboard.removePiece(x,y)
@@ -103,17 +98,17 @@ export class Movset {
         p.blockY = desiredpath.blockY
 
 
-        let king = Checkerboard.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
+        let king = Piece.list.find(piece => Piece.getType(piece)=="king"&&piece.team==team)
         if (!king) {
             p.blockX = owner.blockX
             p.blockY = owner.blockY
             if (p2) {
-                Checkerboard.pieces.push(p2)
+                Piece.add(p2)
             }
             return false;
         }
 
-        let isKingUnderAttack = Checkerboard.pieces.some(piece => {
+        let isKingUnderAttack = Piece.list.some(piece => {
             if (piece.team !== team) {
                 let moves = piece.getMoves();
                 return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
@@ -123,7 +118,7 @@ export class Movset {
         p.blockX = owner.blockX
         p.blockY = owner.blockY
         if (p2) {
-            Checkerboard.pieces.push(p2)
+            Piece.add(p2)
         }
 
         //CHECK FOR GAMEOVER
@@ -134,11 +129,11 @@ export class Movset {
     }
 
     static movesToProtectKing(team) {
-        let king = Checkerboard.pieces.find(piece => Level.getType(piece)=="king"&&piece.team==team)
+        let king = Piece.list.find(piece => Piece.get(piece)=="king"&&piece.team==team)
         if (!king) {return}
 
         // Is king currently at check?
-        let enemies = Checkerboard.pieces.filter(piece => piece.team != team)
+        let enemies = Piece.list.filter(piece => piece.team != team)
         let isKingInCheck = enemies.some(enemy => {
             let moves = enemy.availableMoves();
             return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
@@ -147,7 +142,7 @@ export class Movset {
         // If not at check, return
         if(!isKingInCheck) {return}
         
-        let allies = Checkerboard.pieces.filter(piece => piece.team == team)
+        let allies = Piece.list.filter(piece => piece.team == team)
         let hasMoves= allies.some(ally => {
             let moves = ally.availableMoves()
             moves.some(move => {
@@ -172,7 +167,7 @@ export class Movset {
             })
         })
         if (!hasMoves) {
-            Level.uis.push(new Gameover_UI(enemies[0].team))
+            UI.add(new Gameover_UI(enemies[0].team))
         }
 
         // If there's no moves then it's checkmate

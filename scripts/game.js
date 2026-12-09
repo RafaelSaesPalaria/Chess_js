@@ -1,15 +1,16 @@
 import { Canvas } from "./canvas.js"
 import { Checkerboard } from "./checkerboard.js"
 
-import { Pawn } from "./pieces/pawn.js"
-import { Knight } from "./pieces/knight.js"
-import { Bishop } from "./pieces/bishop.js"
-import { Rook } from "./pieces/rook.js"
-import { King } from "./pieces/king.js"
-import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
 import { UI } from "../res/ui/ui.js"
 import { Path } from "./pieces/path.js"
+import { Piece } from "./pieces/piece.js"
+import { Pawn } from "./pieces/pawn.js"
+import { Bishop } from "./pieces/bishop.js"
+import { Knight } from "./pieces/knight.js"
+import { Rook } from "./pieces/rook.js"
+import { King } from "./pieces/king.js"
+import { Queen } from "./pieces/queen.js"
 
 export class Level {
 
@@ -22,6 +23,7 @@ export class Level {
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
+            Piece.remove(0,0)
         }))
     }
 
@@ -33,49 +35,26 @@ export class Level {
     }
     static initialPosition(pos) {
         pos.forEach(piece => {
-            Level.createPiece(piece)
+            Level.loadPiece(piece)
         });
+    }
+
+    static loadPiece(piece) {
+        let pieceName = piece.type.charAt(0).toUpperCase() + piece.type.slice(1).toLowerCase();
+        let args = [piece.team,piece.blockX,piece.blockY]
+        let classes = {Pawn, Bishop, Knight, Rook, King, Queen}
+        let p = new classes[pieceName](...args)
+        p.focusable = true
+        Piece.add(p)
     }
 
     static toggleTeam() {
         Level.currentlyTeam = !Level.currentlyTeam
     }
 
-    static getType(piece) {
-        return (piece.constructor.name).toLowerCase()
-    }
-    static getPiece(blockX, blockY) {
-        return Checkerboard.pieces.find(piece =>
-            piece.blockX === blockX &&
-            piece.blockY === blockY
-        )
-    }
-    static hasPieceThere(blockX, blockY) {
-        return Checkerboard.pieces.some(piece => 
-            piece.blockX === blockX &&
-            piece.blockY === blockY
-        )
-    }
-    static canOccupy(blockX, blockY,team) {
-        let piece = (Level.getPiece(blockX,blockY))
-        return (!piece || piece.team != team)
-    }
-    static removePiece(blockX, blockY) {
-        Checkerboard.pieces = Checkerboard.pieces.filter(piece => !(piece.blockX===blockX && piece.blockY===blockY))
-    }
-
-    static createPiece(piece) {
-        let pieceName = piece.type.charAt(0).toUpperCase() + piece.type.slice(1).toLowerCase();
-        let args = [piece.team,piece.blockX,piece.blockY]
-        let classes = {Pawn, Bishop, Knight, Rook, King, Queen}
-        let p = new classes[pieceName](...args)
-        p.focusable = true
-        Checkerboard.pieces.push(p)
-    }
-
     static animate() {
         Canvas.erase()
-        Checkerboard.pieces.forEach(o => o.update())
+        Piece.updateAll()
         Path.updateAll()
     }
 }

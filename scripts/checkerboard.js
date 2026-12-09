@@ -5,7 +5,6 @@ import { Path } from "./pieces/path.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
-    static pieces = []
     static pos = {x:0,y:0}
     static squareSize = [8,8]
     static sizeOfSquare = 1
@@ -20,7 +19,7 @@ export class Checkerboard {
         Level.animate()
     }
     static update(e) {
-        let objs = [...this.pieces,...Path.list]
+        let objs = [...Piece.list,...Path.list]
 
         objs.forEach(o => {
             if (!o.focusable) return
