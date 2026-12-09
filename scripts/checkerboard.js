@@ -1,11 +1,11 @@
 import { Canvas } from "./canvas.js";
 import { Level } from "./game.js";
 import { Mouse } from "./mouse.js";
+import { Path } from "./pieces/path.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
     static pieces = []
-    static paths = {owner:{blockX:0,blockY:0},availablePaths:[]}
     static pos = {x:0,y:0}
     static squareSize = [8,8]
     static sizeOfSquare = 1
@@ -20,7 +20,7 @@ export class Checkerboard {
         Level.animate()
     }
     static update(e) {
-        let objs = [...this.pieces,...Checkerboard.paths.availablePaths]
+        let objs = [...this.pieces,...Path.list]
 
         objs.forEach(o => {
             if (!o.focusable) return

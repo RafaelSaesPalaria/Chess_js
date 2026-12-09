@@ -7,8 +7,8 @@ export class Mouse {
     static posY = -1
 
     static init() {
-        addEventListener("mousemove", Mouse.mouseMove)
-        addEventListener("click", Mouse.leftClick)
+        addEventListener("mousemove", Mouse.mouseHandler)
+        addEventListener("click", Mouse.mouseHandler)
     }
 
     static setFocus(f) {
@@ -22,14 +22,9 @@ export class Mouse {
         Mouse.focus.update(e)
     }
 
-    static leftClick(e) {
-        Mouse.eventType = "click"
-        Mouse.update(e) // COMMAND IS REPEATED FROM CLICK AND MOVE
-    }
-
-    static mouseMove(e) {
-        Mouse.eventType = "move"
-        Mouse.update(e) // COMMAND IS REPEATED FROM CLICK AND MOVE
+    static mouseHandler(e) {
+        Mouse.eventType = e.type
+        Mouse.update(e)
     }
 
     static isHovering(x,y,w,h) {

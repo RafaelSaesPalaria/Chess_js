@@ -64,7 +64,8 @@ export class Piece {
         return availableMoves
     }
     path() {
-        Checkerboard.paths = {owner:{"blockX":this.blockX,"blockY":this.blockY},availablePaths:[]}
+        Path.erase()
+        Path.setOwner(this.blockX,this.blockY)
         let availableMoves = this.getMoves()
 
         availableMoves.forEach(move => {
@@ -81,7 +82,7 @@ export class Piece {
                     p.rookPos = move.rookPos
                 }
 
-                Checkerboard.paths.availablePaths.push(p)
+                Path.add(p)
             }
         })
     }

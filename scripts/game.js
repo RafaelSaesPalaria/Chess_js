@@ -9,6 +9,7 @@ import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Mouse } from "./mouse.js"
 import { UI } from "../res/ui/ui.js"
+import { Path } from "./pieces/path.js"
 
 export class Level {
 
@@ -49,9 +50,6 @@ export class Level {
             piece.blockY === blockY
         )
     }
-    static erasePaths() {
-        Checkerboard.paths = {owner:{blockX:0,blockY:0},availablePaths:[]}
-    }
     static hasPieceThere(blockX, blockY) {
         return Checkerboard.pieces.some(piece => 
             piece.blockX === blockX &&
@@ -78,6 +76,6 @@ export class Level {
     static animate() {
         Canvas.erase()
         Checkerboard.pieces.forEach(o => o.update())
-        Checkerboard.paths.availablePaths.forEach(o => o.update())
+        Path.updateAll()
     }
 }

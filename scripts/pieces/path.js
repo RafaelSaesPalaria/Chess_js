@@ -6,6 +6,22 @@ import { Level } from "../game.js"
 import { Movset } from "./movset.js"
 
 export class Path {
+    static owner = {blockX:-1,blockY:-1}
+    static list = []
+    static setOwner(blockX,blockY) {
+        Path.owner = {blockX,blockY}
+    }
+    static add(path) {
+        Path.list.push(path)
+    }
+    static updateAll() {
+        Path.list.forEach(path => path.update())
+    }
+    static erase() {
+        Path.owner = {blockX:-1,blockY:-1}
+        Path.list = []
+    }
+
     constructor(blockX,blockY) {
         this.isHovering = false
         this.focusable = true
@@ -16,10 +32,9 @@ export class Path {
         this.isHovering = hover
     }
     leftClick() {
-        let owner = Checkerboard.paths.owner
-        let p = Level.getPiece(owner.blockX,owner.blockY)
+        let p = Level.getPiece(Path.owner.blockX,Path.owner.blockY)
         p.hasMoved = true
-        Level.erasePaths()
+        Path.erase()
 
         if (this.type && this.type == "castling") {
             let rook = Level.getPiece(this.rookPos.blockX,this.rookPos.blockY)
