@@ -121,30 +121,31 @@ export class Movset {
         }
 
         //CHECK FOR GAMEOVER
-        Movset.movesToProtectKing(this.team)
+        Movset.movesToProtectKing(team)
 
 
         return isKingUnderAttack
     }
 
     static movesToProtectKing(team) {
-        let king = Piece.list.find(piece => Piece.get(piece)=="king"&&piece.team==team)
+        let king = Piece.list.find(piece => Piece.getType(piece)=="king"&&piece.team==team)
         if (!king) {return}
 
         // Is king currently at check?
         let enemies = Piece.list.filter(piece => piece.team != team)
         let isKingInCheck = enemies.some(enemy => {
-            let moves = enemy.availableMoves();
+            let moves = enemy.getMoves(enemy.availableMoves());
             return moves.some(move => move.blockX === king.blockX && move.blockY === king.blockY);
         })
 
         // If not at check, return
-        if(!isKingInCheck) {return}
+        //if(!isKingInCheck) {return}
         
         let allies = Piece.list.filter(piece => piece.team == team)
-        let hasMoves= allies.some(ally => {
-            let moves = ally.availableMoves()
-            moves.some(move => {
+        let movesThatSaveTheKing = []
+        allies.some(ally => {
+            let moves = ally.getMoves(ally.availableMoves())
+            moves.forEach(move => {        // TESTA SE O MOVIMENTO SERIA CAPAZ DE TIRAR O REI DO CHEQUE
                 let initialX = ally.blockX
                 let initialY = ally.blockY
 
@@ -155,18 +156,24 @@ export class Movset {
 
                     if (enemy.blockX === move.blockX && enemy.blockY === move.blockY) {return false}
                     
-                    let enemyMoves = enemy.availableMoves()
+                    let enemyMoves = enemy.getMoves(enemy.availableMoves())
                     return enemyMoves.some(m => m.blockX === king.blockX && m.blockY === king.blockY)
                 })
 
                 ally.blockX = initialX
                 ally.blockY = initialY
 
-                return stillInCheck
+                if (!stillInCheck) {
+                    movesThatSaveTheKing.push(move)
+                }
             })
         })
-        if (!hasMoves) {
+
+        // CHECKS for checkmate or drawn
+        if (movesThatSaveTheKing.length == 0 && isKingInCheck) {
             UI.add(new Gameover_UI(enemies[0].team))
+        } else if ((movesThatSaveTheKing.length == 0 && !isKingInCheck )) {
+            UI.add(new Gameover_UI(-1))
         }
 
         // If there's no moves then it's checkmate

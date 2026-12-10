@@ -11,6 +11,7 @@ import { Knight } from "./pieces/knight.js"
 import { Rook } from "./pieces/rook.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
+import { Movset } from "./pieces/movset.js"
 
 export class Level {
 
@@ -19,7 +20,7 @@ export class Level {
     static currentlyTeam = false
     static init() {
         Mouse.setFocus(Checkerboard)
-        fetch("../res/initialPosition_test.json")
+        fetch("../res/initialPosition.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
@@ -49,6 +50,7 @@ export class Level {
 
     static toggleTeam() {
         Level.currentlyTeam = !Level.currentlyTeam
+        Movset.movesToProtectKing(Level.currentlyTeam)
     }
 
     static animate() {

@@ -1,10 +1,7 @@
 [
-    {"type":"pawn","team":0,"blockX":0,"blockY":6},
     {"type":"king","team":0,"blockX":4,"blockY":3},
-    {"type":"pawn","team":0,"blockX":5,"blockY":7},
-    {"type":"rook","team":1,"blockX":4,"blockY":7},
+    {"type":"rook","team":1,"blockX":3,"blockY":7},
     {"type":"rook","team":0,"blockX":7,"blockY":7},
-    {"type":"queen","team":1,"blockX":4,"blockY":5},
     {"type":"queen","team":1,"blockX":3,"blockY":5},
     {"type":"queen","team":1,"blockX":5,"blockY":5}
 ]

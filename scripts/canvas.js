@@ -29,7 +29,6 @@ export class Resources {
             resources.push("white_"+piece)
         })
         resources.forEach(resource => {
-            console.log(resource)
             ImageBuffer.getImage(resource)
         })
     }

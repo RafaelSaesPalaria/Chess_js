@@ -11,6 +11,7 @@ export class King extends Piece {
         let around = Movset.around(this.blockX,this.blockY,1,this.team)
         let castling   = Movset.castling(this)
         let moves = [...around, ...castling]
+        //if (this.detectCheck(this.blockX,this.blockY)) {Movset.movesToProtectKing(this.team)}
         return {type:"move",moves:[...moves]}
     }
     detectCheck(x,y) {

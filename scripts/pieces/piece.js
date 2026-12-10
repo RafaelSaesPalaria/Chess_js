@@ -1,4 +1,5 @@
 import { Canvas } from "../canvas.js";
+import { Checkerboard } from "../checkerboard.js";
 import { Level } from "../game.js";
 import { Movset } from "./movset.js";
 import { Path } from "./path.js";
@@ -43,7 +44,11 @@ export class Piece {
 
     static canOccupy(blockX, blockY,team) {
         let piece = (Piece.get(blockX,blockY))
-        return (!piece || piece.team != team)
+        return ((!piece || piece.team != team)&&(Piece.isValidPosition(blockX,blockY)))
+    }
+
+    static isValidPosition(blockX,blockY) {
+        return ((blockX>=0 && blockX<Checkerboard.squareSize[0])&&(blockY>=0&& blockY<Checkerboard.squareSize[1]))
     }
 
     static size = 10;
@@ -60,7 +65,7 @@ export class Piece {
     }
     update() {
         this.draw()
-        this.focusable = (this.team == Level.currentlyTeam) || true
+        this.focusable = (this.team == Level.currentlyTeam)
 
         if (this.isHovering) {
             this.drawHover(5)
@@ -76,7 +81,6 @@ export class Piece {
     getMoves(availableMoves) {
         let movesF = []
         let moves = availableMoves
-        console.log(availableMoves)
         switch (moves.type) {
             case "line":
                 moves.lines.forEach(([x,y]) => {
