@@ -10,9 +10,9 @@ export class ImageBuffer {
         let img = new Image()
         img.onerror = function() {
             img.onerror = null
-            img.src = "res/pieces/null.png"
+            img.src = "./res/pieces/null.png"
         }
-        img.src = "res/pieces/"+imgsrc+".png"
+        img.src = "./res/pieces/"+imgsrc+".png"
         img.onload = () => {
             ImageBuffer.images.push({imgsrc:imgsrc,img:img})
             return img
