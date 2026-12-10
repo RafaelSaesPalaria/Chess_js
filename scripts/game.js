@@ -20,7 +20,7 @@ export class Level {
     static currentlyTeam = false
     static init() {
         Mouse.setFocus(Checkerboard)
-        fetch("../res/initialPosition.json")
+        fetch("./res/initialPosition.json")
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
