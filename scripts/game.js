@@ -12,15 +12,22 @@ import { Rook } from "./pieces/rook.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Movset } from "./pieces/movset.js"
+import { Debug } from "./debug/debugMode.js"
 
 export class Level {
 
     static TEAM_WHITE = 0
     static TEAM_BLACK = 1
     static currentlyTeam = false
+
+    static initialPositionURL = "./res/initialPosition.json"
+    static initialPositionTestURL = "./res/initialPosition_test.json"
+
+    static initialPosURL = Debug.active&&!Debug.initialPositionTest ? Level.initialPositionURL : Level.initialPositionTestURL
+
     static init() {
         Mouse.setFocus(Checkerboard)
-        fetch(new URL("./res/initialPosition.json", window.location.href).href)
+        fetch(new URL(this.initialPosURL, window.location.href).href)
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
@@ -49,8 +56,10 @@ export class Level {
     }
 
     static toggleTeam() {
-        Level.currentlyTeam = !Level.currentlyTeam
         Movset.movesToProtectKing(Level.currentlyTeam)
+        
+        if (Debug.active&&!Debug.toggleTeam) return
+        Level.currentlyTeam = !Level.currentlyTeam
     }
 
     static animate() {

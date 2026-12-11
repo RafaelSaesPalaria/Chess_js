@@ -1,5 +1,6 @@
 import { Canvas } from "../canvas.js";
 import { Checkerboard } from "../checkerboard.js";
+import { Debug } from "../debug/debugMode.js";
 import { Level } from "../game.js";
 import { Movset } from "./movset.js";
 import { Path } from "./path.js";
@@ -65,7 +66,7 @@ export class Piece {
     }
     update() {
         this.draw()
-        this.focusable = (this.team == Level.currentlyTeam)
+        this.focusable = (this.team == Level.currentlyTeam) || (Debug.active&&!Debug.teamMode)
 
         if (this.isHovering) {
             this.drawHover(5)

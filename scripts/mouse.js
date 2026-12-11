@@ -1,6 +1,7 @@
 import { Checkerboard } from "./checkerboard.js"
 
 export class Mouse {
+    static hoverListeners = []
     static focus
     static eventType = "move"
     static posX = -1
@@ -9,6 +10,24 @@ export class Mouse {
     static init() {
         addEventListener("mousemove", Mouse.mouseHandler)
         addEventListener("click", Mouse.mouseHandler)
+    }
+
+    static addHoverListener(listener) {
+        Mouse.hoverListeners.push(listener)
+    }
+
+    static removeHoverListener(listener) {
+        Mouse.hoverListeners = Mouse.hoverListeners.filter(
+            e => e !== listener
+        )
+    }
+
+    static updateAllHoverListeners(e) {
+        Mouse.hoverListeners.forEach(listener => {
+            if (Mouse.isHovering(listener.x,listener.y,listener.w,listener.h)) {
+                listener.update()
+            }
+        })
     }
 
     static setFocus(f) {
@@ -20,6 +39,7 @@ export class Mouse {
         Mouse.posX = e.offsetX - Checkerboard.pos.x
         Mouse.posY = e.offsetY - Checkerboard.pos.y
         Mouse.focus.update(e)
+        Mouse.updateAllHoverListeners(e)
     }
 
     static mouseHandler(e) {

@@ -1,6 +1,8 @@
 import { Canvas, Resources } from "./scripts/canvas.js"
+
 import { Level } from "./scripts/game.js"
 import { Mouse } from "./scripts/mouse.js"
+import { DebugUI } from "./scripts/debug/debugUI.js"
 
 let content = {
     canvas: document.querySelector("#canvas")
@@ -11,6 +13,7 @@ Resources.load()
 Mouse.init()
 Level.init()
 
+Mouse.addHoverListener(new DebugUI())
 
 /**
  * Se você clickar no rei quando estiver em check ele da gameover mesmo que não seja checkmate
@@ -46,4 +49,11 @@ O rei consegue se colocar em cheque se for contra o peão (inválida)
 Testar o time inimigo não tem mais nenhum movimento é empate
 Testar chequemate
 
+ROQUE NÃO FUNCIONA DIREITO
+
+CRIAR MENU E FAZER O DEBUG PULAR ELE
+FAZER O DEBUG ALTER O TIPO DA PEÇA E AS CARACTERISTICAS INTERNAS, COMO O TIME E O TIPO
+
+FAZER COM QUE AS COORDENADAS DE UM BOTÃO SEJAM RELATIVAS A COORDENADA DA UI
+FAZER COM QUE AS DIMENSOES DE UM BOTÃO SEJAM EM PORCENTAGEM DA UI
  */

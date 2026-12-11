@@ -13,9 +13,6 @@ export class UI {
         UI.list = []
     }
 
-    constructor() {
-        this.buttons = []
-    }
     update() {
         this.draw()
         this.buttons.forEach(b => {
