@@ -24,8 +24,9 @@ export class Mouse {
 
     static updateAllHoverListeners(e) {
         Mouse.hoverListeners.forEach(listener => {
-            if (Mouse.isHovering(listener.x,listener.y,listener.w,listener.h)) {
-                listener.update()
+            listener.update()
+            if (Mouse.isHovering(listener.x,listener.y,listener.w,listener.h) && Mouse.focus!=listener) {
+                Mouse.setFocus(listener)
             }
         })
     }
@@ -53,7 +54,11 @@ export class Mouse {
     }
 
     static hasClicked(x, y, w, h) {
-        return Mouse.eventType == "click" && Mouse.isHovering(x,y,w,h)
+        if (Mouse.eventType == "click" && Mouse.isHovering(x,y,w,h)) {
+            Mouse.eventType = null; 
+            return true
+        }
+        return false
     }
     
 }

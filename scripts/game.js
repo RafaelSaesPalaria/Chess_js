@@ -13,6 +13,8 @@ import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Movset } from "./pieces/movset.js"
 import { Debug } from "./debug/debugMode.js"
+import { Gameover_UI } from "../res/ui/gameover_ui.js"
+import { Promotion_UI } from "../res/ui/promotion_ui.js"
 
 export class Level {
 
@@ -23,10 +25,11 @@ export class Level {
     static initialPositionURL = "./res/initialPosition.json"
     static initialPositionTestURL = "./res/initialPosition_test.json"
 
-    static initialPosURL = Debug.active&&!Debug.initialPositionTest ? Level.initialPositionURL : Level.initialPositionTestURL
+    static initialPosURL = Debug.getActive()&&!Debug.getInitialTestPos() ? Level.initialPositionURL : Level.initialPositionTestURL
 
     static init() {
         Mouse.setFocus(Checkerboard)
+        
         fetch(new URL(this.initialPosURL, window.location.href).href)
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
@@ -58,7 +61,7 @@ export class Level {
     static toggleTeam() {
         Movset.movesToProtectKing(Level.currentlyTeam)
         
-        if (Debug.active&&!Debug.toggleTeam) return
+        if (Debug.getActive()&&!Debug.getToggleTeam()) return
         Level.currentlyTeam = !Level.currentlyTeam
     }
 

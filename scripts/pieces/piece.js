@@ -66,7 +66,7 @@ export class Piece {
     }
     update() {
         this.draw()
-        this.focusable = (this.team == Level.currentlyTeam) || (Debug.active&&!Debug.teamMode)
+        this.focusable = (this.team == Level.currentlyTeam) || (Debug.getActive()&&!Debug.getTeamMode())
 
         if (this.isHovering) {
             this.drawHover(5)
