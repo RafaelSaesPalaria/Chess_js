@@ -65,7 +65,6 @@ export class Level {
     }
 
     static animate() {
-        Canvas.erase()
         Piece.updateAll()
         Path.updateAll()
     }

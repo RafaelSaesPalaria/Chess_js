@@ -54,7 +54,7 @@ export class Canvas {
         Checkerboard.resize()
     }
     static erase() {
-        Canvas.c.fillRect(0,0,this.c.width,this.c.height)
+        Canvas.c.clearRect(0,0,1000,1000)
     }
     static drawObject(object) {
         let size = Piece.size

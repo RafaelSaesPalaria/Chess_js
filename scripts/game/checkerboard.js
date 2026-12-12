@@ -6,6 +6,8 @@ import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
     static pos = {x:0,y:100}
+    static w = 1
+    static h = 1
     static squareSize = [8,8]
     static sizeOfSquare = 1
     static colorScheme = ["darkgray","gray"]
@@ -17,6 +19,8 @@ export class Checkerboard {
         Checkerboard.size = min
         this.sizeOfSquare = Math.floor(Checkerboard.size/this.squareSize[0])
         Piece.size = this.sizeOfSquare
+        Checkerboard.w =  this.sizeOfSquare*Checkerboard.squareSize[0]
+        Checkerboard.h =  this.sizeOfSquare*Checkerboard.squareSize[1]
         Checkerboard.draw()
         Level.animate()
     }
@@ -40,13 +44,11 @@ export class Checkerboard {
         Level.animate()
     }
     static draw() {
-        let w =  this.sizeOfSquare*Checkerboard.squareSize[0]
-        let h =  this.sizeOfSquare*Checkerboard.squareSize[1]
         Canvas.drawRect(
             this.pos.x,
             this.pos.y,
-            w,
-            h,
+            Checkerboard.w,
+            Checkerboard.h,
             Checkerboard.colorScheme[0]
         )
         for (let y = 0; y < Checkerboard.squareSize[1]; y+=1) {
@@ -62,6 +64,6 @@ export class Checkerboard {
 
             }
         }
-        Canvas.strokeRect(this.pos.x,this.pos.y,w,h,2,"black")
+        Canvas.strokeRect(this.pos.x,this.pos.y,Checkerboard.w,Checkerboard.h,2,"black")
     }
 }
