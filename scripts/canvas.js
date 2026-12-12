@@ -58,8 +58,8 @@ export class Canvas {
     }
     static drawObject(object) {
         let size = Piece.size
-        let x = object.blockX * size
-        let y = object.blockY * size
+        let x = (object.blockX * size)+Checkerboard.pos.x
+        let y = (object.blockY * size)+Checkerboard.pos.y
         if (object.imgsrc) {
             Canvas.drawImage(x,y,size,size,object.imgsrc)
         } else if (object.color) {
@@ -87,8 +87,8 @@ export class Canvas {
         Canvas.c.font = "24px serif";
         Canvas.c.fillText(text,x,y)
     }
-    static strokeRect(x,y,w,h,thickness) {
-        Canvas.c.strokeStyle = "white"; 
+    static strokeRect(x,y,w,h,thickness, color = "white") {
+        Canvas.c.strokeStyle = color; 
         Canvas.c.lineWidth = thickness;
         Canvas.c.strokeRect(
             x+(thickness/2),

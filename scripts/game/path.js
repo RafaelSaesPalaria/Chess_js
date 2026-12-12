@@ -3,6 +3,7 @@ import { UI } from "../ui/ui.js"
 import { Canvas } from "../canvas.js"
 import { Level } from "./game.js"
 import { Piece } from "./pieces/piece.js"
+import { Checkerboard } from "./checkerboard.js"
 
 export class Path {
     static owner = {blockX:-1,blockY:-1}
@@ -67,7 +68,10 @@ export class Path {
     }
     draw() {
         let thickness = 3
+        let size = Piece.size
+        let x = (this.blockX * size)+Checkerboard.pos.x
+        let y = (this.blockY * size)+Checkerboard.pos.y
         if (this.isHovering) {thickness = 5}
-        Canvas.strokeObject(this,thickness)
+        Canvas.strokeRect(x,y,size,size,thickness)
     }
 }

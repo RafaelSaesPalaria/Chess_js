@@ -1,10 +1,11 @@
 import { Checkerboard } from "./checkerboard.js";
 import { Level } from "./game.js";
+import { Path } from "./path.js";
 
 export class Debug {
     static active = true;
     static teamMode = true;
-    static toggleTeam = false;
+    static toggleTeam = true;
     static initialPositionTest = false;
 
     static promote(x,y) {
@@ -17,6 +18,11 @@ export class Debug {
         Level.restart()
         Checkerboard.update()
         //uii.update()
+    }
+
+    static toggleCurrentlyTeam() {
+        Path.erase()
+        Level.toggleTeam()
     }
 
     static getActive() {

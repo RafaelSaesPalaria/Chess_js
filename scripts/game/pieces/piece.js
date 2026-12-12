@@ -59,7 +59,12 @@ export class Piece {
         this.team = team
         this.blockX = blockX
         this.blockY = blockY
+        this.pieceName = pieceName
         this.imgsrc = this.getColor()+"_"+pieceName
+    }
+    setTeam(team) {
+        this.team = team
+        this.imgsrc = this.getColor()+"_"+this.pieceName
     }
     getColor() {
         return (this.team == Level.TEAM_WHITE ? "white" : "black")
@@ -134,7 +139,10 @@ export class Piece {
         })
     }
     drawHover(thickness) {
-        Canvas.strokeObject(this,thickness)
+        let size = Piece.size
+        let x = (this.blockX * size) + Checkerboard.pos.x
+        let y = (this.blockY * size) + Checkerboard.pos.y
+        Canvas.strokeRect(x,y,size,size,thickness)
     }
     draw () {
         Canvas.drawObject(this)

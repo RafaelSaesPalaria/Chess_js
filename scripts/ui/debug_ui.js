@@ -35,10 +35,10 @@ export class DebugUI extends UIHover {
     create_Buttons() {
         let buttonsData = [
             {text:"Active Debug Mode",type:"toggle",tieTo:{className:Debug,propName:"active"}},
-            {text:"Activate Toggle Teams",type:"toggle",tieTo:{className:Debug,propName:"toggleTeam"}},
+            {text:"Activate Auto Team Toggle",type:"toggle",tieTo:{className:Debug,propName:"toggleTeam"}},
             {text:"Activate Team Mode",type:"toggle",tieTo:{className:Debug,propName:"teamMode"}},
-            {text:"Active Initial Postion Test",type:"toggle",tieTo:{className:Debug,propName:"initialPositionTest"}},
-            {text:"Change Currently Team",type:"toggle",tieTo:{className:Debug,propName:"active"}},
+            {text:"Active Initial Position Test",type:"toggle",tieTo:{className:Debug,propName:"initialPositionTest"}},
+            {text:"Toggle Team",type:"trigger",tieTo:{className:Debug,propName:"toggleCurrentlyTeam"}},
             {text:"Save Pos",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"Load Pos",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"ForceGameover",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
@@ -63,6 +63,6 @@ export class DebugUI extends UIHover {
     }
     draw() {
         Canvas.drawRect(this.x,this.y,this.w,this.h,this.color)
-        Canvas.strokeRect(this.x,this.y,this.w,this.h,2)
+        Canvas.strokeRect(this.x,this.y,this.w,this.h,2,"black")
     }
 }

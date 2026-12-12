@@ -5,14 +5,16 @@ import { Path } from "./path.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {
-    static pos = {x:0,y:0}
+    static pos = {x:0,y:100}
     static squareSize = [8,8]
     static sizeOfSquare = 1
     static colorScheme = ["darkgray","gray"]
 
     static resize() {
-        let x = Math.min(Canvas.height,Canvas.width)
-        Checkerboard.size = x
+        let availableHeight = Canvas.height - Checkerboard.pos.y
+        let availableWidth = Canvas.width - Checkerboard.pos.x
+        let min = Math.min(availableHeight,availableWidth)
+        Checkerboard.size = min
         this.sizeOfSquare = Math.floor(Checkerboard.size/this.squareSize[0])
         Piece.size = this.sizeOfSquare
         Checkerboard.draw()
@@ -23,8 +25,8 @@ export class Checkerboard {
 
         objs.forEach(o => {
             if (!o.focusable) return
-            let y = o.blockY*Checkerboard.sizeOfSquare
-            let x = o.blockX*Checkerboard.sizeOfSquare
+            let y = (o.blockY*Checkerboard.sizeOfSquare)+Checkerboard.pos.y
+            let x = (o.blockX*Checkerboard.sizeOfSquare)+Checkerboard.pos.x
             if (Mouse.isHovering(x,y,Piece.size,Piece.size)) {
                 o.setHover(true)
                 if (Mouse.hasClicked(x,y,Piece.size,Piece.size)) {
@@ -38,11 +40,13 @@ export class Checkerboard {
         Level.animate()
     }
     static draw() {
+        let w =  this.sizeOfSquare*Checkerboard.squareSize[0]
+        let h =  this.sizeOfSquare*Checkerboard.squareSize[1]
         Canvas.drawRect(
             this.pos.x,
             this.pos.y,
-            this.sizeOfSquare*Checkerboard.squareSize[0],
-            this.sizeOfSquare*Checkerboard.squareSize[1],
+            w,
+            h,
             Checkerboard.colorScheme[0]
         )
         for (let y = 0; y < Checkerboard.squareSize[1]; y+=1) {
@@ -50,13 +54,14 @@ export class Checkerboard {
 
                 let squareColor = Checkerboard.colorScheme[1]
                 Canvas.drawRect(
-                    x*this.sizeOfSquare,
-                    y*this.sizeOfSquare,
+                    x*this.sizeOfSquare+this.pos.x,
+                    y*this.sizeOfSquare+this.pos.y,
                     this.sizeOfSquare,
                     this.sizeOfSquare,
                     squareColor)
 
             }
         }
+        Canvas.strokeRect(this.pos.x,this.pos.y,w,h,2,"black")
     }
 }

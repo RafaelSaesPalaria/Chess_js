@@ -13,6 +13,7 @@ import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Movset } from "./movset.js"
 import { Debug } from "./debug_mode.js"
+import { Profile_UI } from "../ui/profile_ui.js"
 
 export class Level {
 
@@ -31,6 +32,7 @@ export class Level {
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()
+            Mouse.addHoverListener(new Profile_UI())
         }))
     }
 

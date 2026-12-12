@@ -40,8 +40,8 @@ export class Mouse {
     }
 
     static update(e) {
-        Mouse.posX = e.offsetX - Checkerboard.pos.x
-        Mouse.posY = e.offsetY - Checkerboard.pos.y
+        Mouse.posX = e.offsetX
+        Mouse.posY = e.offsetY
         Mouse.focus.update(e)
         Mouse.updateAllHoverListeners(e)
     }
