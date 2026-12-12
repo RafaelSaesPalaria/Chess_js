@@ -20,6 +20,13 @@ export class Debug {
         //uii.update()
     }
 
+    static loadInitialPos() {
+
+    }
+
+    static saveInitialPos() {
+    }
+
     static toggleCurrentlyTeam() {
         Path.erase()
         Level.toggleTeam()

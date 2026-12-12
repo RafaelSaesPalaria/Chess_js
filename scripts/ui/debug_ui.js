@@ -2,6 +2,7 @@ import { Canvas } from "../canvas.js"
 import { Debug } from "../game/debug_mode.js"
 import { Button } from "./components/button.js"
 import { Draggable } from "./components/draggable.js"
+import { Resizable } from "./components/resizable.js"
 import { UI } from "./ui.js"
 import { UIHover } from "./ui_hover.js"
 
@@ -34,13 +35,13 @@ export class DebugUI extends UIHover {
     }
     create_Buttons() {
         let buttonsData = [
-            {text:"Active Debug Mode",type:"toggle",tieTo:{className:Debug,propName:"active"}},
+            {text:"Activate Debug Mode",type:"toggle",tieTo:{className:Debug,propName:"active"}},
             {text:"Activate Auto Team Toggle",type:"toggle",tieTo:{className:Debug,propName:"toggleTeam"}},
             {text:"Activate Team Mode",type:"toggle",tieTo:{className:Debug,propName:"teamMode"}},
-            {text:"Active Initial Position Test",type:"toggle",tieTo:{className:Debug,propName:"initialPositionTest"}},
+            {text:"Activate Initial Position Test",type:"toggle",tieTo:{className:Debug,propName:"initialPositionTest"}},
             {text:"Toggle Team",type:"trigger",tieTo:{className:Debug,propName:"toggleCurrentlyTeam"}},
-            {text:"Save Pos",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
-            {text:"Load Pos",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
+            {text:"Save Pos",type:"trigger",tieTo:{className:Debug,propName:"saveInitialPos"}},
+            {text:"Load Pos",type:"trigger",tieTo:{className:Debug,propName:"loadInitialPos"}},
             {text:"ForceGameover",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"ForcePromotion",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"Create Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
@@ -58,6 +59,7 @@ export class DebugUI extends UIHover {
     }
     update() {
         Draggable.dragThis(this)
+        Resizable.resizeThis(this)
         super.update()
     }
     draw() {

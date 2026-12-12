@@ -1,5 +1,3 @@
-import { Checkerboard } from "./game/checkerboard.js"
-
 export class Mouse {
     static hoverListeners = []
     static focus
@@ -18,7 +16,6 @@ export class Mouse {
 
     static setPointer(pointer) {
         if (Mouse.bodyStyle.cursor!==pointer) {
-            console.log(pointer)
             Mouse.bodyStyle.cursor = pointer
         }
     }
@@ -36,7 +33,7 @@ export class Mouse {
     static updateAllHoverListeners(e) {
         Mouse.hoverListeners.forEach(listener => {
             listener.update()
-            if (Mouse.isHovering(listener.x,listener.y,listener.w,listener.h) && Mouse.focus!=listener) {
+            if ((Mouse.isHovering(listener.x,listener.y,listener.w,listener.h)) && Mouse.focus!=listener) {
                 Mouse.setFocus(listener)
             }
         })
