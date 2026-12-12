@@ -17,7 +17,10 @@ export class Button {
         this.f()
     }
     update() {
-        if (Mouse.hasClicked(this.x,this.y,this.w,this.h)) {
+        let x = this.x + this.owner.x
+        let y = this.y + this.owner.y
+
+        if (Mouse.hasClicked(x,y,this.w,this.h)) {
             this.on_click()
         }
         this.draw()
@@ -26,6 +29,6 @@ export class Button {
         let x = this.x + this.owner.x
         let y = this.y + this.owner.y
         Canvas.drawRect(x,y,this.w,this.h,this.color)
-        Canvas.write((x+15),(y+15),this.text,"black")
+        Canvas.write((x+this.w*1.5),(y+this.h*0.8),this.text,"black")
     }
 }
