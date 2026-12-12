@@ -59,7 +59,6 @@ export class DebugUI extends UIHover {
     update() {
         Draggable.dragThis(this)
         super.update()
-        
     }
     draw() {
         Canvas.drawRect(this.x,this.y,this.w,this.h,this.color)

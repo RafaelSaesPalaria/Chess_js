@@ -7,12 +7,20 @@ export class Mouse {
     static posX = -1
     static posY = -1
     static isDown = false
+    static bodyStyle = document.getElementsByTagName("body")[0].style
 
     static init() {
         addEventListener("mousemove", Mouse.mouseHandler)
         addEventListener("click", Mouse.mouseHandler)
         addEventListener("mousedown", Mouse.mouseHandler)
         addEventListener("mouseup", Mouse.mouseHandler)
+    }
+
+    static setPointer(pointer) {
+        if (Mouse.bodyStyle.cursor!==pointer) {
+            console.log(pointer)
+            Mouse.bodyStyle.cursor = pointer
+        }
     }
 
     static addHoverListener(listener) {
