@@ -13,8 +13,6 @@ import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
 import { Movset } from "./pieces/movset.js"
 import { Debug } from "./debug/debugMode.js"
-import { Gameover_UI } from "../res/ui/gameover_ui.js"
-import { Promotion_UI } from "../res/ui/promotion_ui.js"
 
 export class Level {
 
@@ -25,12 +23,11 @@ export class Level {
     static initialPositionURL = "./res/initialPosition.json"
     static initialPositionTestURL = "./res/initialPosition_test.json"
 
-    static initialPosURL = Debug.getActive()&&!Debug.getInitialTestPos() ? Level.initialPositionURL : Level.initialPositionTestURL
-
     static init() {
         Mouse.setFocus(Checkerboard)
+        let initialPosURL = (Debug.getActive()&&!Debug.getInitialTestPos()) ? Level.initialPositionURL : Level.initialPositionTestURL
         
-        fetch(new URL(this.initialPosURL, window.location.href).href)
+        fetch(new URL(initialPosURL, window.location.href).href)
         .then(res => res.json().then(r => {
             Level.initialPosition(r)
             Mouse.focus.update()

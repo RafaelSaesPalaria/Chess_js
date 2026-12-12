@@ -18,7 +18,6 @@ export class Button {
     }
     update() {
         if (Mouse.hasClicked(this.x,this.y,this.w,this.h)) {
-            console.log("Faahg")
             this.on_click()
         }
         this.draw()

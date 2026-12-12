@@ -35,7 +35,7 @@ export class DebugUI extends UIHover {
             {text:"Active Debug Mode",type:"toggle",tieTo:{className:Debug,propName:"active"}},
             {text:"Activate Toggle Teams",type:"toggle",tieTo:{className:Debug,propName:"toggleTeam"}},
             {text:"Activate Team Mode",type:"toggle",tieTo:{className:Debug,propName:"teamMode"}},
-            {text:"Active Initial Postion Test",type:"toggle",tieTo:{className:Debug,propName:"active"}},
+            {text:"Active Initial Postion Test",type:"toggle",tieTo:{className:Debug,propName:"initialPositionTest"}},
             {text:"Change Currently Team",type:"toggle",tieTo:{className:Debug,propName:"active"}},
             {text:"Keep Position After End of the Match",type:"toggle",tieTo:{className:Debug,propName:"active"}},
             {text:"ForceGameover",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},

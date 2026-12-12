@@ -1,5 +1,8 @@
 import { Gameover_UI } from "../../res/ui/gameover_ui.js";
 import { UI } from "../../res/ui/ui.js";
+import { Checkerboard } from "../checkerboard.js";
+import { Level } from "../game.js";
+import { Mouse } from "../mouse.js";
 
 export class Debug {
     static active = true;
@@ -11,7 +14,12 @@ export class Debug {
         //UI.add(new Promotion_UI(0,1,0))
     }
     static forceGameover() { //  MUST ADD OPTION TO CHOOSE TEAM OR TO WITHDRAWN
-        UI.add(new Gameover_UI(-1))
+        //let uii = new Gameover_UI(-1)
+        //UI.add(uii)
+        //console.log("Forcing GameOver")
+        Level.restart()
+        Checkerboard.update()
+        //uii.update()
     }
 
     static getActive() {
