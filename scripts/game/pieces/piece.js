@@ -1,9 +1,9 @@
-import { Canvas } from "../canvas.js";
-import { Checkerboard } from "../checkerboard.js";
-import { Debug } from "../debug/debugMode.js";
-import { Level } from "../game.js";
-import { Movset } from "./movset.js";
-import { Path } from "./path.js";
+import { Canvas } from "../../canvas.js"
+import { Checkerboard } from "../checkerboard.js"
+import { Debug } from "../debug_mode.js"
+import { Level } from "../game.js"
+import { Movset } from "../movset.js"
+import { Path } from "../path.js"
 
 export class Piece {
     static list = []

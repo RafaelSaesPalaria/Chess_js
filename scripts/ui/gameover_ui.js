@@ -1,8 +1,8 @@
 import { Canvas } from "../../scripts/canvas.js"
-import { Level } from "../../scripts/game.js"
+import { Level } from "../game/game.js"
 import { Mouse } from "../../scripts/mouse.js"
-import { Piece } from "../../scripts/pieces/piece.js"
-import { ImageButton } from "./image_button.js"
+import { Piece } from "../game/pieces/piece.js"
+import { ImageButton } from "./components/image_button.js"
 import { UI } from "./ui.js"
 
 export class Gameover_UI extends UI {

@@ -1,5 +1,5 @@
-import { Checkerboard } from "./checkerboard.js"
-import { Piece } from "./pieces/piece.js"
+import { Checkerboard } from "./game/checkerboard.js"
+import { Piece } from "./game/pieces/piece.js"
 
 export class ImageBuffer {
     static images = []

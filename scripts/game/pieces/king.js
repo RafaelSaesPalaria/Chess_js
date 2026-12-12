@@ -1,5 +1,4 @@
-import { Checkerboard } from "../checkerboard.js"
-import { Movset } from "./movset.js"
+import { Movset } from "../movset.js"
 import { Piece } from "./piece.js"
 
 export class King extends Piece {

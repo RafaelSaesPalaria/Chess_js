@@ -1,9 +1,9 @@
-import { Canvas } from "../../scripts/canvas.js"
-import { Checkerboard } from "../../scripts/checkerboard.js"
-import { Level } from "../../scripts/game.js"
-import { Mouse } from "../../scripts/mouse.js"
-import { Piece } from "../../scripts/pieces/piece.js"
-import { ImageButton } from "./image_button.js"
+import { Canvas } from "../canvas.js"
+import { Checkerboard } from "../game/checkerboard.js"
+import { Level } from "../game/game.js"
+import { Mouse } from "../mouse.js"
+import { Piece } from "../game/pieces/piece.js"
+import { ImageButton } from "./components/image_button.js"
 import { UI } from "./ui.js"
 
 export class Promotion_UI extends UI{

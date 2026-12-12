@@ -1,6 +1,6 @@
-import { Canvas } from "../../../scripts/canvas.js";
-import { Checkerboard } from "../../../scripts/checkerboard.js";
-import { Mouse } from "../../../scripts/mouse.js";
+import { Canvas } from "../../canvas.js"
+import { Checkerboard } from "../../game/checkerboard.js"
+import { Mouse } from "../../mouse.js"
 
 export class Draggable {
     static dragThis(obj) {

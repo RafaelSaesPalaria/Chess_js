@@ -1,5 +1,5 @@
-import { Checkerboard } from "../../scripts/checkerboard.js"
-import { Mouse } from "../../scripts/mouse.js"
+import { Checkerboard } from "../game/checkerboard.js"
+import { Mouse } from "../mouse.js"
 import { UI } from "./ui.js"
 
 export class UIHover extends UI {

@@ -1,8 +1,5 @@
-import { Gameover_UI } from "../../res/ui/gameover_ui.js";
-import { UI } from "../../res/ui/ui.js";
-import { Checkerboard } from "../checkerboard.js";
-import { Level } from "../game.js";
-import { Mouse } from "../mouse.js";
+import { Checkerboard } from "./checkerboard.js";
+import { Level } from "./game.js";
 
 export class Debug {
     static active = true;

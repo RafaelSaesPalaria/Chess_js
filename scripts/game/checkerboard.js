@@ -1,7 +1,7 @@
-import { Canvas } from "./canvas.js";
+import { Canvas } from "../canvas.js";
 import { Level } from "./game.js";
-import { Mouse } from "./mouse.js";
-import { Path } from "./pieces/path.js";
+import { Mouse } from "../mouse.js";
+import { Path } from "./path.js";
 import { Piece } from "./pieces/piece.js";
 
 export class Checkerboard {

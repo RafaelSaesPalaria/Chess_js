@@ -1,8 +1,8 @@
-import { Promotion_UI } from "../../res/ui/promotion_ui.js"
-import { UI } from "../../res/ui/ui.js"
+import { Promotion_UI } from "../ui/promotion_ui.js"
+import { UI } from "../ui/ui.js"
 import { Canvas } from "../canvas.js"
-import { Level } from "../game.js"
-import { Piece } from "./piece.js"
+import { Level } from "./game.js"
+import { Piece } from "./pieces/piece.js"
 
 export class Path {
     static owner = {blockX:-1,blockY:-1}

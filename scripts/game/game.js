@@ -1,9 +1,9 @@
-import { Canvas } from "./canvas.js"
+import { Canvas } from "../canvas.js"
 import { Checkerboard } from "./checkerboard.js"
 
-import { Mouse } from "./mouse.js"
-import { UI } from "../res/ui/ui.js"
-import { Path } from "./pieces/path.js"
+import { Mouse } from "../mouse.js"
+import { UI } from "../ui/ui.js"
+import { Path } from "./path.js"
 import { Piece } from "./pieces/piece.js"
 import { Pawn } from "./pieces/pawn.js"
 import { Bishop } from "./pieces/bishop.js"
@@ -11,8 +11,8 @@ import { Knight } from "./pieces/knight.js"
 import { Rook } from "./pieces/rook.js"
 import { King } from "./pieces/king.js"
 import { Queen } from "./pieces/queen.js"
-import { Movset } from "./pieces/movset.js"
-import { Debug } from "./debug/debugMode.js"
+import { Movset } from "./movset.js"
+import { Debug } from "./debug_mode.js"
 
 export class Level {
 

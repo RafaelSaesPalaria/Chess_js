@@ -1,7 +1,7 @@
-import { Gameover_UI } from "../../res/ui/gameover_ui.js"
-import { UI } from "../../res/ui/ui.js"
-import { Checkerboard } from "../checkerboard.js"
-import { Piece } from "./piece.js"
+import { Gameover_UI } from "../ui/gameover_ui.js"
+import { UI } from "../ui/ui.js"
+import { Checkerboard } from "./checkerboard.js"
+import { Piece } from "./pieces/piece.js"
 
 export class Movset {
     static line(initialX, initialY, dirX, dirY, team) {

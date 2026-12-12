@@ -1,9 +1,10 @@
-import { Button } from "../../res/ui/button.js";
-import { Draggable } from "../../res/ui/components/draggable.js";
-import { UI } from "../../res/ui/ui.js";
-import { UIHover } from "../../res/ui/ui_hover.js";
-import { Canvas } from "../canvas.js";
-import { Debug } from "./debugMode.js";
+import { Canvas } from "../canvas.js"
+import { Debug } from "../game/debug_mode.js"
+import { Button } from "./components/button.js"
+import { Draggable } from "./components/draggable.js"
+import { UI } from "./ui.js"
+import { UIHover } from "./ui_hover.js"
+
 
 export class DebugUI extends UIHover {
     constructor () {

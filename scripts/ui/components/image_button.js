@@ -1,4 +1,4 @@
-import { Canvas } from "../../scripts/canvas.js";
+import { Canvas } from "../../canvas.js";
 import { Button } from "./button.js";
 
 export class ImageButton extends Button {

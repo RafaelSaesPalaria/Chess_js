@@ -1,4 +1,4 @@
-import { Checkerboard } from "./checkerboard.js"
+import { Checkerboard } from "./game/checkerboard.js"
 
 export class Mouse {
     static hoverListeners = []

@@ -1,5 +1,5 @@
-import { Canvas } from "../../scripts/canvas.js"
-import { Mouse } from "../../scripts/mouse.js"
+import { Canvas } from "../../canvas.js"
+import { Mouse } from "../../mouse.js"
 
 export class Button {
 

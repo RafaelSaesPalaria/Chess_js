@@ -1,8 +1,8 @@
 import { Canvas, Resources } from "./scripts/canvas.js"
 
-import { Level } from "./scripts/game.js"
+import { Level } from "./scripts/game/game.js"
 import { Mouse } from "./scripts/mouse.js"
-import { DebugUI } from "./scripts/debug/debugUI.js"
+import { DebugUI } from "./scripts/ui/debug_ui.js"
 
 let content = {
     canvas: document.querySelector("#canvas")
