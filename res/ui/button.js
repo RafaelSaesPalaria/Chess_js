@@ -5,8 +5,8 @@ export class Button {
 
     constructor(owner,x,y,w,h,color,text,f) {
         this.owner = owner
-        this.x = x + owner.x
-        this.y = y + owner.y
+        this.x = x
+        this.y = y
         this.w = w
         this.h = h
         this.text = text
@@ -23,7 +23,9 @@ export class Button {
         this.draw()
     }
     draw() {
-        Canvas.drawRect(this.x,this.y,this.w,this.h,this.color)
-        Canvas.write((this.x+15),(this.y+15),this.text,"black")
+        let x = this.x + this.owner.x
+        let y = this.y + this.owner.y
+        Canvas.drawRect(x,y,this.w,this.h,this.color)
+        Canvas.write((x+15),(y+15),this.text,"black")
     }
 }

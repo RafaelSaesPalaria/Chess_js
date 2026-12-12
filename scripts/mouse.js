@@ -6,10 +6,13 @@ export class Mouse {
     static eventType = "move"
     static posX = -1
     static posY = -1
+    static isDown = false
 
     static init() {
         addEventListener("mousemove", Mouse.mouseHandler)
         addEventListener("click", Mouse.mouseHandler)
+        addEventListener("mousedown", Mouse.mouseHandler)
+        addEventListener("mouseup", Mouse.mouseHandler)
     }
 
     static addHoverListener(listener) {
@@ -44,8 +47,13 @@ export class Mouse {
     }
 
     static mouseHandler(e) {
-        Mouse.eventType = e.type
-        Mouse.update(e)
+
+        if (e.type == "mousedown" || e.type== "mouseup") {
+            Mouse.isDown = e.type == "mousedown"
+        } else {
+            Mouse.eventType = e.type
+            Mouse.update(e)
+        }
     }
 
     static isHovering(x,y,w,h) {

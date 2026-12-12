@@ -1,4 +1,5 @@
 import { Button } from "../../res/ui/button.js";
+import { Draggable } from "../../res/ui/components/draggable.js";
 import { UI } from "../../res/ui/ui.js";
 import { UIHover } from "../../res/ui/ui_hover.js";
 import { Canvas } from "../canvas.js";
@@ -52,6 +53,11 @@ export class DebugUI extends UIHover {
             let btn = new Button(this,0,y,15,15,color,buttonData.text,this.tieButtonTo(buttonData.tieTo.className,buttonData.tieTo.propName,buttonData.type))
             this.buttons.push(btn)
         })
+    }
+    update() {
+        Draggable.dragThis(this)
+        super.update()
+        
     }
     draw() {
         Canvas.drawRect(this.x,this.y,this.w,this.h,this.color)
