@@ -25,7 +25,7 @@ export class Draggable {
                 }
             }
         } else {
-            //obj.drag = null  FIX: THE OBJECT SHALL ERASE THIS PROPERTY ONCE ITS DONE
+            obj.drag = null  //FIX: THE OBJECT SHALL ERASE THIS PROPERTY ONCE ITS DONE
         }
     }
 }
