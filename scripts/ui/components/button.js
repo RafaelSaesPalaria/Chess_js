@@ -1,5 +1,4 @@
 import { Canvas } from "../../canvas.js"
-import { Checkerboard } from "../../game/checkerboard.js"
 import { Mouse } from "../../mouse.js"
 
 export class Button {

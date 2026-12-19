@@ -5,7 +5,7 @@ import { Resizable } from "./resizable.js"
 
 export class Draggable {
     static dragThis(obj) {
-        if (Mouse.isHovering(obj.x,obj.y,obj.w,obj.h)) {
+        if (Mouse.isHovering(obj.x,obj.y,obj.w,obj.h) && !obj.forceHover) {
             if (!Resizable.isMouseInBorder(obj.x,obj.y,obj.w,obj.h)) {
                 if (!Mouse.isDown) {
                     Mouse.setPointer("default")

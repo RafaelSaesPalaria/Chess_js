@@ -46,7 +46,8 @@ export class DebugUI extends UIHover {
             {text:"ForcePromotion",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"Create Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"Edit Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
-            {text:"Remove Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}}
+            {text:"Remove Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
+            {"text":"Can move to any path","type":"toggle",tieTo:{className:Debug,propName:"teamMode"}}
         ]
 
         buttonsData.forEach((buttonData,i) => {

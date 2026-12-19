@@ -5,7 +5,6 @@ import { UI } from "./ui.js"
 export class UIHover extends UI {
     update() {
         this.draw()
-        this.forceHover = false
         this.buttons.forEach(b => {
             b.update()
         })
