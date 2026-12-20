@@ -1,5 +1,7 @@
+import { Mouse } from "../mouse.js";
 import { Create_Piece_UI } from "../ui/debugMode/create_piece_ui.js";
 import { UI } from "../ui/ui.js";
+import { UIHover } from "../ui/ui_hover.js";
 import { Checkerboard } from "./checkerboard.js";
 import { Level } from "./game.js";
 import { Path } from "./path.js";
@@ -23,7 +25,7 @@ export class Debug {
     }
 
     static createPiece() {
-        UI.add(new Create_Piece_UI)
+        Mouse.addHoverListener(new Create_Piece_UI())
     }
 
     static loadInitialPos() {

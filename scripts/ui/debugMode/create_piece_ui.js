@@ -1,4 +1,5 @@
 import { Canvas } from "../../canvas.js"
+import { Checkerboard } from "../../game/checkerboard.js"
 import { Level } from "../../game/game.js"
 import { Piece } from "../../game/pieces/piece.js"
 import { Mouse } from "../../mouse.js"
@@ -19,7 +20,8 @@ export class Create_Piece_UI extends UIHover {
         this.pieceTeam = Level.TEAM_WHITE
         this.piecesList = ["pawn","knight","bishop","rook","queen","king"]
         this.pieceIndex = 0
-        this.visible = true
+        this.show = true
+        this.isChoosing = false
 
         this.buttons = []
         Mouse.hoverListeners.push(this)
@@ -38,22 +40,34 @@ export class Create_Piece_UI extends UIHover {
             let pieceName = this.owner.piecesList[this.owner.pieceIndex]
             let pieceFullName = (this.owner.pieceTeam ? "black" : "white") + "_" + pieceName
             this.imgsrc = pieceFullName
+
             this.text = pieceFullName
         }))
 
         // Place
         this.buttons.push(new Button(this,10,80,25,25,"green","place",function () {
-            this.owner.visible = false
-            Piece.add(new Piece(0,"rook",0,0))
-            Mouse.hoverListeners = Mouse.hoverListeners.filter(hl => hl!=this.owner)
+            this.owner.show = false
+            this.owner.isChoosing = true
+            this.forceHover = true
         }))
     }
     update() {
         super.update()
         Draggable.dragThis(this)
+
+        if (this.isChoosing) {
+            let y = Math.floor((Mouse.posY-Checkerboard.pos.y)/Piece.size)
+            let x = Math.floor((Mouse.posX-Checkerboard.pos.x)/Piece.size)
+            if (Mouse.isDown) {
+                Level.createPiece(this.piecesList[this.pieceIndex],this.pieceTeam,x,y)
+                Mouse.removeHoverListener(this)
+                console.log(Mouse.hoverListeners)
+            }
+
+        }
     }
     draw() {
-        if (this.visible) {
+        if (this.show) {
             Canvas.drawRect(this.x,this.y,this.w,this.h,this.color)
             Canvas.strokeRect(this.x,this.y,this.w,this.h,2,"black")
         }
