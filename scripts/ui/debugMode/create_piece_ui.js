@@ -6,6 +6,7 @@ import { Mouse } from "../../mouse.js"
 import { Button } from "../components/button.js"
 import { Draggable } from "../components/draggable.js"
 import { ImageButton } from "../components/image_button.js"
+import { Text } from "../components/text.js"
 import { UIHover } from "../ui_hover.js"
 
 export class Create_Piece_UI extends UIHover {
@@ -23,33 +24,37 @@ export class Create_Piece_UI extends UIHover {
         this.show = true
         this.isChoosing = false
 
-        this.buttons = []
         Mouse.hoverListeners.push(this)
         this.createButtons()
     }
     createButtons() {
         // Team Buttons
-        this.buttons.push(new Button(this,10,10,25,25,"white","Team Color", function () {
+        let b = new Button(this,10,10,25,25,"white", function () {
             this.color = this.color == "white" ? "black" : "white"
             this.owner.pieceTeam = this.color == "black"
-        }))
+        })
+        b.objects.push(new Text(this,"Team Color",40,34))
+        this.objects.push(b)
         // Piece Type
-        this.buttons.push(new ImageButton(this,10,45,25,25,"white_pawn","white_Pawn", function() {
+        let b2 = new ImageButton(this,10,45,25,25,"white_pawn", function() {
             this.owner.pieceIndex+=1
             if (this.owner.pieceIndex>=this.owner.piecesList.length) {this.owner.pieceIndex=0}
             let pieceName = this.owner.piecesList[this.owner.pieceIndex]
             let pieceFullName = (this.owner.pieceTeam ? "black" : "white") + "_" + pieceName
             this.imgsrc = pieceFullName
 
-            this.text = pieceFullName
-        }))
-
+            this.objects[0].text = pieceFullName
+        })
+        b2.objects.push(new Text(this,"White Pawn",40,70))
+        this.objects.push(b2)
         // Place
-        this.buttons.push(new Button(this,10,80,25,25,"green","place",function () {
+        let b3 = new Button(this,10,80,25,25,"green",function () {
             this.owner.show = false
             this.owner.isChoosing = true
             this.forceHover = true
-        }))
+        })
+        b3.objects.push(new Text(this,"Place",40,105))
+        this.objects.push(b3)
     }
     update() {
         super.update()
@@ -61,7 +66,6 @@ export class Create_Piece_UI extends UIHover {
             if (Mouse.isDown) {
                 Level.createPiece(this.piecesList[this.pieceIndex],this.pieceTeam,x,y)
                 Mouse.removeHoverListener(this)
-                console.log(Mouse.hoverListeners)
             }
 
         }

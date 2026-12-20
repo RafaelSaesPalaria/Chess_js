@@ -11,7 +11,7 @@ export class Profile_UI extends UIHover {
         this.x = 0
         this.y = 0
         this.h = 102
-        this.w = 1
+        this.w = Checkerboard.w
         this.piece = new Pawn(0,0,0)
         this.objects = []
         this.objects.push(new Text(this,"Currently Team",50,45))
