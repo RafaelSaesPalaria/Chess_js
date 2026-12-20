@@ -169,7 +169,7 @@ export class Movset {
             })
         })
 
-        // CHECKS for checkmate or drawn
+        // CHECKS for checkmate or stalemate
         if (movesThatSaveTheKing.length == 0 && isKingInCheck) {
             UI.add(new Gameover_UI(enemies[0].team))
         } else if ((movesThatSaveTheKing.length == 0 && !isKingInCheck )) {

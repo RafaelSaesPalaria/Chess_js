@@ -8,7 +8,7 @@ export class Draggable {
         if (Mouse.isHovering(obj.x,obj.y,obj.w,obj.h) && !obj.forceHover) {
             if (!Resizable.isMouseInBorder(obj.x,obj.y,obj.w,obj.h)) {
                 if (!Mouse.isDown) {
-                    Mouse.setPointer("default")
+                    Mouse.setPointer(Mouse.POINTER_DEFAULT)
                     obj.drag = {
                         x:obj.x,
                         y:obj.y,
@@ -16,7 +16,7 @@ export class Draggable {
                         mouseY: Mouse.posY
                     }
                 } else {
-                    Mouse.setPointer("grabbing")
+                    Mouse.setPointer(Mouse.POINTER_GRABBING)
                     obj.x = obj.drag.x+(Mouse.posX - obj.drag.mouseX)
                     obj.y = obj.drag.y+(Mouse.posY - obj.drag.mouseY)
 

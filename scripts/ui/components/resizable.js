@@ -28,7 +28,7 @@ export class Resizable {
 
     static resizeThis(obj) {
         if (!Mouse.isHovering(obj.x,obj.y,obj.w,obj.h) && !obj.forceHover) {
-            Mouse.setPointer("default")
+            Mouse.setPointer(Mouse.POINTER_DEFAULT)
             obj.resize = null            // FIX THE OBJECT SHALL ERASE THE RESIZE PROPERTY ONCE ITS DONE
         }
         if (this.isMouseInBorder(obj.x,obj.y,obj.w,obj.h) || obj.forceHover) {
@@ -37,11 +37,11 @@ export class Resizable {
             let dirrY = borders.dirY
 
             if (dirrX!=0&&dirrY==0) {
-                Mouse.setPointer("ew-resize")
+                Mouse.setPointer(Mouse.POINTER_EW_MOVE)
             } else if (dirrY!=0&&dirrX==0) {
-                Mouse.setPointer("ns-resize")
+                Mouse.setPointer(Mouse.POINTER_NS_MOVE)
             } else {
-                Mouse.setPointer("move")
+                Mouse.setPointer(Mouse.POINTER_MOVE)
             }
 
 

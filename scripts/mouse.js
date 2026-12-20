@@ -7,6 +7,12 @@ export class Mouse {
     static isDown = false
     static bodyStyle = document.getElementsByTagName("body")[0].style
 
+    static POINTER_DEFAULT="default"
+    static POINTER_MOVE   ="move"
+    static POINTER_NS_MOVE="ns-resize"
+    static POINTER_EW_MOVE="ew-resize"
+    static POINTER_GRABBING="grabbing"
+
     static init() {
         addEventListener("mousemove", Mouse.mouseHandler)
         addEventListener("click", Mouse.mouseHandler)
@@ -41,7 +47,7 @@ export class Mouse {
 
     static setFocus(f) {
         Mouse.focus = f
-        console.log("Changing Focus to "+f.name)
+        console.log(f.name)
     }
 
     static update(e) {

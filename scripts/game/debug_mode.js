@@ -1,3 +1,5 @@
+import { Create_Piece_UI } from "../ui/debugMode/create_piece_ui.js";
+import { UI } from "../ui/ui.js";
 import { Checkerboard } from "./checkerboard.js";
 import { Level } from "./game.js";
 import { Path } from "./path.js";
@@ -18,6 +20,10 @@ export class Debug {
         Level.restart()
         Checkerboard.update()
         //uii.update()
+    }
+
+    static createPiece() {
+        UI.add(new Create_Piece_UI)
     }
 
     static loadInitialPos() {
@@ -46,13 +52,5 @@ export class Debug {
 
     static getInitialTestPos() {
         return Debug.initialPositionTest
-    }
-
-    static show() {
-        console.log("\n\n\n")
-        console.log("Active: "+Debug.getActive())
-        console.log("Team mode: "+Debug.getTeamMode())
-        console.log("Toggle team: "+Debug.getToggleTeam())
-        console.log("Test Pos: "+Debug.getInitialTestPos())
     }
 }

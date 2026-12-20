@@ -24,12 +24,10 @@ export class DebugUI extends UIHover {
             return function toggle() {
                 obj[prop] = !obj[prop]
                 obj[prop] ? this.color = "green" : this.color = "red"
-                Debug.show()
             }
         } else if (type == "trigger") {
             return function trigger() {
                 obj[prop]()
-                Debug.show()
             }
         }
     }
@@ -44,7 +42,7 @@ export class DebugUI extends UIHover {
             {text:"Load Pos",type:"trigger",tieTo:{className:Debug,propName:"loadInitialPos"}},
             {text:"ForceGameover",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"ForcePromotion",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
-            {text:"Create Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
+            {text:"Create Piece",type:"trigger",tieTo:{className:Debug,propName:"createPiece"}},
             {text:"Edit Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {text:"Remove Piece",type:"trigger",tieTo:{className:Debug,propName:"forceGameover"}},
             {"text":"Can move to any path","type":"toggle",tieTo:{className:Debug,propName:"teamMode"}}

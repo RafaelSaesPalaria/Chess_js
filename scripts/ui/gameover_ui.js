@@ -19,6 +19,9 @@ export class Gameover_UI extends UI {
             "try again",() => {Level.restart()}))
         Mouse.setFocus(this)
     }
+    update() {
+        super.update()
+    }
     draw() {
         let text  = " Team "+this.winner_team+" Won the game" 
         if (this.winner_team == -1) {text = "Drawn!"}

@@ -8,6 +8,8 @@ export class ImageButton extends Button {
     }
     draw() {
         super.draw()
-        Canvas.drawImage(this.x,this.y,this.w,this.h,this.imgsrc)
+        let x = this.x + this.owner.x
+        let y = this.y + this.owner.y
+        Canvas.drawImage(x,y,this.w,this.h,this.imgsrc)
     }
 }
