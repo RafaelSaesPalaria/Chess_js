@@ -19,34 +19,52 @@ export class Resizable {
         return {up, left, right, down}
     }
 
+    static getBorderDir(x,y,w,h) {
+        let borders = this.whichBorder(x,y,w,h)
+        let dirX = borders.left-borders.right
+        let dirY = borders.up-borders.down
+        return {dirX, dirY}
+    }
+
     static resizeThis(obj) {
         if (!Mouse.isHovering(obj.x,obj.y,obj.w,obj.h) && !obj.forceHover) {
             Mouse.setPointer("default")
             obj.resize = null            // FIX THE OBJECT SHALL ERASE THE RESIZE PROPERTY ONCE ITS DONE
         }
         if (this.isMouseInBorder(obj.x,obj.y,obj.w,obj.h) || obj.forceHover) {
-            Mouse.setPointer("move")
+            let borders = this.getBorderDir(obj.x,obj.y,obj.w,obj.h)
+            let dirrX = borders.dirX
+            let dirrY = borders.dirY
+
+            if (dirrX!=0&&dirrY==0) {
+                Mouse.setPointer("ew-resize")
+            } else if (dirrY!=0&&dirrX==0) {
+                Mouse.setPointer("ns-resize")
+            } else {
+                Mouse.setPointer("move")
+            }
+
+
             if (Mouse.isDown && obj.resize) {
 
                 // Rising method depends on which border
-                let dirX = obj.resize.borders.left-obj.resize.borders.right
-                let dirY = obj.resize.borders.up-obj.resize.borders.down
-                if (0>dirX+dirY) {
+                let dirX = obj.resize.borders.dirX
+                let dirY = obj.resize.borders.dirY
 
-                    obj.w = obj.resize.w + (Mouse.posX - obj.resize.mouseX)
-                    obj.h = obj.resize.h + (Mouse.posY - obj.resize.mouseY)
-                } else {
-                    obj.x = obj.resize.x + (Mouse.posX - obj.resize.mouseX)
-                    obj.y = obj.resize.y + (Mouse.posY - obj.resize.mouseY)
-                    obj.w = obj.resize.w + -(Mouse.posX - obj.resize.mouseX)
-                    obj.h = obj.resize.h + -(Mouse.posY - obj.resize.mouseY)
-                }//*/
+                if (0<dirX+dirY) {
+                    obj.x = obj.resize.x + dirX*(Mouse.posX - obj.resize.mouseX)
+                    obj.y = obj.resize.y + dirY*(Mouse.posY - obj.resize.mouseY)
+                    
+                }
+
+                obj.w = obj.resize.w + dirX*(obj.resize.mouseX - Mouse.posX)
+                obj.h = obj.resize.h + dirY*(obj.resize.mouseY - Mouse.posY)
                 
                 Canvas.erase()
                 Checkerboard.update()
                 obj.forceHover = true
             } else {
-                let borders = this.whichBorder(obj.x,obj.y,obj.w,obj.h)
+                let borders = this.getBorderDir(obj.x,obj.y,obj.w,obj.h)
                 obj.resize = {
                     x : obj.x,
                     y : obj.y,
