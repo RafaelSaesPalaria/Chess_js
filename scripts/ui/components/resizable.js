@@ -4,6 +4,7 @@ import { Mouse } from "../../mouse.js";
 
 export class Resizable {
     static maxDistance = 10;
+    static minSize = 25;
     static isMouseInBorder(x,y,w,h) {
         return (((Mouse.posX-x<this.maxDistance) ||
         (Mouse.posY-y<this.maxDistance) ||
@@ -60,6 +61,9 @@ export class Resizable {
                 obj.w = obj.resize.w + dirX*(obj.resize.mouseX - Mouse.posX)
                 obj.h = obj.resize.h + dirY*(obj.resize.mouseY - Mouse.posY)
                 
+                obj.w = obj.w>Resizable.minSize ? obj.w : Resizable.minSize
+                obj.h = obj.h>Resizable.minSize ? obj.h : Resizable.minSize
+
                 Canvas.erase()
                 Checkerboard.update()
                 obj.forceHover = true
