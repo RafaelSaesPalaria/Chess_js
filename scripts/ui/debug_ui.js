@@ -3,6 +3,7 @@ import { Debug } from "../game/debug_mode.js"
 import { Button } from "./components/button.js"
 import { Draggable } from "./components/draggable.js"
 import { Resizable } from "./components/resizable.js"
+import { Text } from "./components/text.js"
 import { UI } from "./ui.js"
 import { UIHover } from "./ui_hover.js"
 
@@ -15,7 +16,6 @@ export class DebugUI extends UIHover {
         this.h = 400
         this.w = 420
         this.color = "gray"
-        this.buttons = []
         this.create_Buttons()
         UI.add(this)
     }
@@ -52,8 +52,9 @@ export class DebugUI extends UIHover {
             let y = (i*30)+10
             let color = "blue"
             if (buttonData.type == "toggle") {buttonData.tieTo.className[buttonData.tieTo.propName] ? color = "green" : color = "red"}
-            let btn = new Button(this,10,y,25,25,color,buttonData.text,this.tieButtonTo(buttonData.tieTo.className,buttonData.tieTo.propName,buttonData.type))
-            this.buttons.push(btn)
+            let btn = new Button(this,10,y,25,25,color,this.tieButtonTo(buttonData.tieTo.className,buttonData.tieTo.propName,buttonData.type))
+            btn.objects.push(new Text(this,buttonData.text,40,y+24))
+            this.objects.push(btn)
         })
     }
     update() {

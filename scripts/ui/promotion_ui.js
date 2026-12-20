@@ -5,11 +5,11 @@ import { Mouse } from "../mouse.js"
 import { Piece } from "../game/pieces/piece.js"
 import { ImageButton } from "./components/image_button.js"
 import { UI } from "./ui.js"
+import { Text } from "./components/text.js"
 
 export class Promotion_UI extends UI{
     constructor(blockX,blockY,team) {
         super()
-        this.buttons = []
         this.blockX = blockX
         this.blockY = blockY
         this.x = 100
@@ -25,14 +25,14 @@ export class Promotion_UI extends UI{
         let teamName = (this.team==0) ? "white" : "black"
         for(let i = 0; i < options.length ; i++) {
             let b = new ImageButton(this,
-                20+0+(this.offset*i)
+                20+(this.offset*i)
                 ,50
                 ,Piece.size
                 ,Piece.size
                 ,teamName+"_"+options[i],
-                options[i],
                 this.piece_option(options[i]))
-            this.buttons.push(b)
+            b.objects.push(new Text(this,options[i],20+(this.offset*i),150))
+            this.objects.push(b)
             console.log(b)
         }
     }

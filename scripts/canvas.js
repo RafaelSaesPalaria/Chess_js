@@ -82,9 +82,9 @@ export class Canvas {
             Canvas.c.drawImage(img,x,y,w,h)
         }
     }
-    static write(x,y,text,color) {
+    static write(x,y,text,color,size = 24) {
         Canvas.c.fillStyle = color
-        Canvas.c.font = "24px serif";
+        Canvas.c.font = size+"px serif";
         Canvas.c.fillText(text,x,y)
     }
     static strokeRect(x,y,w,h,thickness, color = "white") {

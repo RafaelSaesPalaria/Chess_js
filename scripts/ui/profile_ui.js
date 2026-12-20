@@ -2,6 +2,7 @@ import { Canvas } from "../canvas.js"
 import { Checkerboard } from "../game/checkerboard.js"
 import { Level } from "../game/game.js"
 import { Pawn } from "../game/pieces/pawn.js"
+import { Text } from "./components/text.js"
 import { UIHover } from "./ui_hover.js"
 
 export class Profile_UI extends UIHover {
@@ -12,7 +13,8 @@ export class Profile_UI extends UIHover {
         this.h = 102
         this.w = 1
         this.piece = new Pawn(0,0,0)
-        this.buttons = []
+        this.objects = []
+        this.objects.push(new Text(this,"Currently Team",50,45))
     }
     update() {
         super.update()
@@ -26,7 +28,7 @@ export class Profile_UI extends UIHover {
         
         this.piece.setTeam(Level.currentlyTeam)
         Canvas.drawImage(this.x,this.y,50,50,this.piece.imgsrc)
-        Canvas.write(this.x+50,this.y+50," Currently team","black")
+
         
     }
 }

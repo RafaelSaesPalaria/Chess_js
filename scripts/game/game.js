@@ -14,6 +14,8 @@ import { Queen } from "./pieces/queen.js"
 import { Movset } from "./movset.js"
 import { Debug } from "./debug_mode.js"
 import { Profile_UI } from "../ui/profile_ui.js"
+import { Promotion_UI } from "../ui/promotion_ui.js"
+import { Gameover_UI } from "../ui/gameover_ui.js"
 
 export class Level {
 

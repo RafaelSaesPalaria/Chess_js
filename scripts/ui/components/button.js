@@ -3,13 +3,13 @@ import { Mouse } from "../../mouse.js"
 
 export class Button {
 
-    constructor(owner,x,y,w,h,color,text,f) {
+    constructor(owner,x,y,w,h,color,f) {
         this.owner = owner
         this.x = x
         this.y = y
         this.w = w
         this.h = h
-        this.text = text
+        this.objects = []
         this.color = color
         this.f = f
     }
@@ -23,6 +23,7 @@ export class Button {
         if (Mouse.hasClicked(x,y,this.w,this.h)) {
             this.on_click()
         }
+        this.objects.forEach(obj => obj.update())
         this.draw()
     }
     draw() {
@@ -30,6 +31,5 @@ export class Button {
         let y = this.y + this.owner.y
         Canvas.drawRect(x,y,this.w,this.h,this.color)
         Canvas.strokeRect(x,y,this.w,this.h,1,"black")
-        Canvas.write((x+this.w*1.5),(y+this.h*0.8),this.text,"black")
     }
 }
