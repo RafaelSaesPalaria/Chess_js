@@ -1,5 +1,6 @@
 import { Canvas } from "../../canvas.js"
 import { Checkerboard } from "../../game/checkerboard.js"
+import { Level } from "../../game/game.js"
 import { Mouse } from "../../mouse.js"
 import { Resizable } from "./resizable.js"
 
@@ -22,6 +23,7 @@ export class Draggable {
 
                     Canvas.erase()
                     Checkerboard.update()
+                    Mouse.hoverListeners.forEach(hl => hl.draw())
                 }
             }
         } else {

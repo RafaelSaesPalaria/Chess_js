@@ -46,22 +46,13 @@ export class Level {
     }
     static initialPosition(pos) {
         pos.forEach(piece => {
-            Level.loadPiece(piece)
+            Level.createPiece(piece.type,piece.team,piece.blockX,piece.blockY)
         });
     }
 
     static createPiece(pieceName,team,blockX,blockY) {
-        pieceName = pieceName.charAt(0).toUpperCase()+ pieceName.slice(1)
+        pieceName = pieceName.charAt(0).toUpperCase()+ pieceName.slice(1).toLowerCase();
         let args = [team,blockX,blockY]
-        let classes = {Pawn, Bishop, Knight, Rook, King, Queen}
-        let p = new classes[pieceName](...args)
-        p.focusable = true
-        Piece.add(p)
-    }
-
-    static loadPiece(piece) {
-        let pieceName = piece.type.charAt(0).toUpperCase() + piece.type.slice(1).toLowerCase();
-        let args = [piece.team,piece.blockX,piece.blockY]
         let classes = {Pawn, Bishop, Knight, Rook, King, Queen}
         let p = new classes[pieceName](...args)
         p.focusable = true

@@ -27,11 +27,20 @@ export class Create_Piece_UI extends UIHover {
         Mouse.hoverListeners.push(this)
         this.createButtons()
     }
+    updatePieceButton() {
+        let team = (this.pieceTeam ? "black" : "white")
+
+        let pieceName = this.piecesList[this.pieceIndex]
+        this.objects[1].imgsrc = team + "_" + pieceName
+        this.objects[1].objects[0].text = team +" "+ pieceName
+
+    }
     createButtons() {
         // Team Buttons
         let b = new Button(this,10,10,25,25,"white", function () {
             this.color = this.color == "white" ? "black" : "white"
             this.owner.pieceTeam = this.color == "black"
+            this.owner.updatePieceButton()
         })
         b.objects.push(new Text(this,"Team Color",40,34))
         this.objects.push(b)
@@ -39,11 +48,7 @@ export class Create_Piece_UI extends UIHover {
         let b2 = new ImageButton(this,10,45,25,25,"white_pawn", function() {
             this.owner.pieceIndex+=1
             if (this.owner.pieceIndex>=this.owner.piecesList.length) {this.owner.pieceIndex=0}
-            let pieceName = this.owner.piecesList[this.owner.pieceIndex]
-            let pieceFullName = (this.owner.pieceTeam ? "black" : "white") + "_" + pieceName
-            this.imgsrc = pieceFullName
-
-            this.objects[0].text = pieceFullName
+            this.owner.updatePieceButton()
         })
         b2.objects.push(new Text(this,"White Pawn",40,70))
         this.objects.push(b2)

@@ -36,7 +36,7 @@ export class Mouse {
         )
     }
 
-    static updateAllHoverListeners(e) {
+    static updateAllHoverListeners() {
         Mouse.hoverListeners.forEach(listener => {
             listener.update()
             if ((Mouse.isHovering(listener.x,listener.y,listener.w,listener.h)) && Mouse.focus!=listener) {
@@ -54,7 +54,7 @@ export class Mouse {
         Mouse.posX = e.offsetX
         Mouse.posY = e.offsetY
         Mouse.focus.update(e)
-        Mouse.updateAllHoverListeners(e)
+        Mouse.updateAllHoverListeners()
     }
 
     static mouseHandler(e) {
